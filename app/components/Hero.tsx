@@ -10,7 +10,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative grid h-[calc(100svh-86px)] grid-cols-[minmax(0,.92fr)_minmax(0,1.08fr)] items-center gap-[clamp(28px,5vw,88px)] overflow-hidden px-[clamp(28px,6vw,104px)] max-[1100px]:gap-[clamp(24px,4vw,48px)] max-[900px]:h-[calc(100svh-78px)] max-[800px]:grid-cols-1 max-[800px]:grid-rows-[minmax(0,1fr)_minmax(120px,23svh)] max-[800px]:gap-2 max-[800px]:px-5 max-[800px]:pb-[14px] max-[700px]:grid-rows-[minmax(0,1fr)_minmax(90px,19svh)]"
+      className="relative grid min-h-[calc(100svh-86px)] grid-cols-[minmax(0,.92fr)_minmax(0,1.08fr)] items-center gap-[clamp(28px,5vw,88px)] overflow-hidden px-[clamp(28px,6vw,104px)] max-[1100px]:gap-[clamp(24px,4vw,48px)] max-[900px]:min-h-[calc(100svh-78px)] max-[800px]:min-h-0 max-[800px]:grid-cols-1 max-[800px]:grid-rows-[auto_auto] max-[800px]:gap-3 max-[800px]:px-5 max-[800px]:pb-6 max-[700px]:gap-2"
       id="top"
     >
       <div className="relative z-10 flex min-h-0 flex-col justify-center py-[clamp(24px,5vh,64px)] max-[800px]:py-[18px] max-[800px]:pb-4 max-[480px]:pt-3">
@@ -35,10 +35,9 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative h-[min(74svh,680px)] min-h-0 w-full justify-self-end self-center animate-hero-image-in motion-reduce:animate-none max-[800px]:h-auto max-[800px]:justify-self-stretch max-[800px]:self-stretch">
-        <div className="absolute -inset-3 rounded-[2.4rem] bg-sand/80 dark:bg-white/[.04] max-[800px]:-inset-1.5" />
-        <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-sand shadow-[0_28px_90px_rgba(20,35,58,.18)] dark:shadow-black/30 max-[800px]:rounded-[1.5rem]">
-          <img className="h-full w-full object-cover" src="/images/plan-3d.webp" alt={copy.imageAlt} />
+      <div className="relative h-[min(74svh,680px)] min-h-0 w-full justify-self-end self-center animate-hero-image-in motion-reduce:animate-none max-[800px]:h-auto max-[800px]:max-h-[55svh] max-[800px]:aspect-[1.25] max-[800px]:justify-self-stretch max-[800px]:self-stretch">
+        <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-sand shadow-[0_12px_24px_rgba(20,35,58,.14)] dark:shadow-[0_12px_24px_rgba(0,0,0,.3)] max-[800px]:rounded-[1.5rem]">
+          <img className="h-full w-full rounded-[inherit] object-cover" src="/images/plan-3d.webp" alt={copy.imageAlt} />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-ink/5" />
           <div className="absolute right-5 top-5 rounded-full border border-white/35 bg-ink/35 px-4 py-2 text-[.68rem] font-semibold tracking-wide text-white backdrop-blur-md max-[800px]:right-3 max-[800px]:top-3 max-[800px]:px-3 max-[800px]:py-1.5 max-[700px]:text-[.58rem]">
             SQ GLOBAL <span className="mx-1.5 text-white/60">/</span> MARRAKECH

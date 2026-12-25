@@ -17,7 +17,7 @@ export default function Expertises() {
           {copy.titleFirst}<br />{copy.titleSecond}
         </h2>
       </div>
-      <div className="grid grid-cols-6 gap-4 max-[1100px]:grid-cols-6 max-[800px]:grid-cols-1">
+      <div className="grid grid-cols-6 gap-4 max-[1100px]:grid-cols-6 max-[800px]:grid-cols-2 max-[560px]:grid-cols-1">
         {EXPERTISES.map((item, index) => {
           const [title, description] = copy.cards[index];
           return (

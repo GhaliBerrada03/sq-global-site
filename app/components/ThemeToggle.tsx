@@ -17,7 +17,7 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white max-[360px]:h-8 max-[360px]:w-8"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-ink/25 text-ink transition-colors hover:border-accent hover:text-accent dark:border-white/30 dark:text-paper dark:hover:border-accent-soft dark:hover:text-accent-soft max-[360px]:h-9 max-[360px]:w-9"
       aria-label={isDark ? copy.switchToLight : copy.switchToDark}
       aria-pressed={isDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}

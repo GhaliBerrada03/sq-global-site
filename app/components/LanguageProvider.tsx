@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import type { Locale } from "../data/messages";
 import { MESSAGES } from "../data/messages";
 
@@ -15,6 +16,7 @@ const STORAGE_KEY = "sq-global-language";
 
 export default function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>("fr");
+  const pathname = usePathname();
 
   useEffect(() => {
     const savedLocale = window.localStorage.getItem(STORAGE_KEY);
@@ -22,12 +24,22 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
   }, []);
 
   useEffect(() => {
+    const pageMetadata =
+      pathname === "/contact"
+        ? MESSAGES[locale].metadata.pages.contact
+        : pathname === "/expertises"
+          ? MESSAGES[locale].metadata.pages.expertises
+          : pathname === "/processus"
+            ? MESSAGES[locale].metadata.pages.process
+            : pathname === "/projets"
+              ? MESSAGES[locale].metadata.pages.projects
+              : MESSAGES[locale].metadata;
     document.documentElement.lang = locale;
-    document.title = MESSAGES[locale].metadata.title;
+    document.title = pageMetadata.title;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    description?.setAttribute("content", MESSAGES[locale].metadata.description);
+    description?.setAttribute("content", pageMetadata.description);
     window.localStorage.setItem(STORAGE_KEY, locale);
-  }, [locale]);
+  }, [locale, pathname]);
 
   return (
     <LanguageContext.Provider value={{ locale, setLocale }}>

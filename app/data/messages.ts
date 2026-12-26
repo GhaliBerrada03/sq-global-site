@@ -21,9 +21,17 @@ export const MESSAGES = {
       description: "Du premier plan à la livraison, nous transformons villas, riads, piscines et espaces professionnels avec exigence.",
       startProject: "Démarrer un projet",
       viewProjects: "Voir nos réalisations",
-      imageAlt: "Vue 3D d'une villa conçue par SQ Global Équipement",
+      imageAlt: "Villa contemporaine avec piscine et palmiers, réalisée par SQ Global Équipement à Marrakech",
       badgeFirst: "Conception",
       badgeSecond: "& réalisation",
+      tagline: "L’excellence technique qui transforme vos ambitions en réalité",
+      stats: [
+        ["05", "Expertises"],
+        ["17", "Projets en images"],
+        ["360°", "Conception & réalisation"],
+        ["Marrakech", "Construction & aménagement"],
+      ],
+      trades: ["Terrassement", "Gros œuvre", "Villas & riads", "Piscines", "Plans 3D", "Micro-ciment", "Boiseries", "Cuisines professionnelles", "Chambres froides", "Climatisation", "Plomberie", "Électricité"],
     },
     video: {
       eyebrow: "SQ Global en mouvement",
@@ -71,6 +79,8 @@ export const MESSAGES = {
         "Extension en toiture", "Plan 3D de villa",
       ],
       close: "Fermer",
+      previousProject: "Projet précédent",
+      nextProject: "Projet suivant",
       journey: {
         eyebrow: "Projet à la une · Construction & aménagement",
         title: "Du terrain au lieu de vie.",
@@ -155,6 +165,24 @@ export const MESSAGES = {
     metadata: {
       title: "SQ Global Équipement | Construction et aménagement à Marrakech",
       description: "Terrassement, construction, aménagement, équipements CHR et installations techniques à Marrakech.",
+      pages: {
+        contact: {
+          title: "Contact et devis à Marrakech | SQ Global Équipement",
+          description: "Contactez SQ Global Équipement à Marrakech pour un devis en construction, rénovation ou aménagement. Échangez avec notre équipe sur votre projet.",
+        },
+        expertises: {
+          title: "Construction, terrassement et aménagement | SQ Global Équipement",
+          description: "Découvrez les expertises de SQ Global Équipement à Marrakech : terrassement, construction de bâtiments, aménagement, cuisines professionnelles et installations techniques.",
+        },
+        process: {
+          title: "Notre méthode de construction | SQ Global Équipement",
+          description: "De l’étude et du plan 3D au devis, à la réalisation et au suivi de chantier : découvrez les étapes d’un projet avec SQ Global Équipement.",
+        },
+        projects: {
+          title: "Réalisations et chantiers à Marrakech | SQ Global Équipement",
+          description: "Parcourez les projets de SQ Global Équipement : villas, riads, piscines, chantiers et conceptions 3D réalisés à Marrakech.",
+        },
+      },
     },
   },
   en: {
@@ -177,9 +205,17 @@ export const MESSAGES = {
       description: "From the first drawing to handover, we bring villas, riads, pools and professional spaces to life with care.",
       startProject: "Start a project",
       viewProjects: "Explore our work",
-      imageAlt: "3D rendering of a villa designed by SQ Global Équipement",
+      imageAlt: "Contemporary villa with pool and palm trees, built by SQ Global Équipement in Marrakech",
       badgeFirst: "Design",
       badgeSecond: "& construction",
+      tagline: "Technical excellence that turns your ambitions into reality",
+      stats: [
+        ["05", "Areas of expertise"],
+        ["17", "Projects in pictures"],
+        ["360°", "Design & construction"],
+        ["Marrakech", "Construction & design"],
+      ],
+      trades: ["Earthworks", "Structural work", "Villas & riads", "Pools", "3D plans", "Microcement", "Woodwork", "Professional kitchens", "Cold rooms", "Air conditioning", "Plumbing", "Electrical"],
     },
     video: {
       eyebrow: "SQ Global in motion",
@@ -227,6 +263,8 @@ export const MESSAGES = {
         "Rooftop extension", "3D villa concept",
       ],
       close: "Close",
+      previousProject: "Previous project",
+      nextProject: "Next project",
       journey: {
         eyebrow: "Featured project · Construction & design",
         title: "From the ground up.",
@@ -311,6 +349,24 @@ export const MESSAGES = {
     metadata: {
       title: "SQ Global Équipement | Construction and design in Marrakech",
       description: "Earthworks, construction, design, commercial kitchen equipment and technical installations in Marrakech.",
+      pages: {
+        contact: {
+          title: "Contact and construction quotes in Marrakech | SQ Global Équipement",
+          description: "Contact SQ Global Équipement in Marrakech for a construction, renovation or design quote. Talk with our team about your project.",
+        },
+        expertises: {
+          title: "Construction, earthworks and design | SQ Global Équipement",
+          description: "Explore SQ Global Équipement services in Marrakech: earthworks, building construction, interior and exterior design, commercial kitchens and technical installations.",
+        },
+        process: {
+          title: "Our construction process | SQ Global Équipement",
+          description: "From planning and 3D design to estimates, construction and site supervision: learn how SQ Global Équipement delivers projects.",
+        },
+        projects: {
+          title: "Construction projects in Marrakech | SQ Global Équipement",
+          description: "Explore SQ Global Équipement projects in Marrakech, including villas, riads, swimming pools, active construction sites and 3D designs.",
+        },
+      },
     },
   },
 } as const;

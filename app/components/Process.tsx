@@ -61,31 +61,33 @@ export default function Process() {
   const copy = MESSAGES[locale].process;
 
   return (
-    <section className="bg-sand px-5 py-24 text-ink dark:bg-[#101722] dark:text-paper sm:px-8 lg:py-32" id="methode">
-      <div className="mx-auto max-w-[1380px]">
-        <div className="mx-auto mb-14 max-w-[780px] text-center">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white/70 px-4 py-2 text-[.7rem] font-bold uppercase tracking-[.13em] text-accent dark:border-white/10 dark:bg-white/5">
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-accent text-[.6rem] text-white">03</span>
-            {copy.eyebrow.replace("03 / ", "")}
+    <section className="px-5 py-28 text-ink dark:text-paper sm:px-8 lg:py-32 max-[800px]:py-20" id="methode">
+      <div className="mx-auto max-w-[1500px]">
+        <div className="mb-20 max-w-[900px] max-[800px]:mb-14" data-reveal="up">
+          <p className="mb-5 flex items-center gap-4 text-[.72rem] font-bold uppercase tracking-[.22em] text-accent dark:text-accent-soft">
+            <span className="h-[2px] w-12 bg-accent dark:bg-accent-soft" aria-hidden="true" data-reveal="rule" data-reveal-delay="150" />
+            {copy.eyebrow}
           </p>
-          <h2 className="mb-0 font-display text-[clamp(2.8rem,5vw,5rem)] font-semibold normal-case leading-[1.02] tracking-[-.05em] max-[800px]:text-[clamp(2.5rem,10vw,4rem)]">
+          <h2 className="mb-0 font-display text-[clamp(2.9rem,5.6vw,5.6rem)] font-normal leading-[1.04]">
             {copy.title}
           </h2>
         </div>
 
-        <ol className="m-0 grid list-none grid-cols-5 gap-4 p-0 max-[1100px]:grid-cols-3 max-[800px]:grid-cols-2 max-[560px]:grid-cols-1">
+        <ol className="relative m-0 grid list-none grid-cols-5 gap-8 p-0 max-[1100px]:grid-cols-3 max-[800px]:grid-cols-2 max-[560px]:grid-cols-1 max-[560px]:gap-0">
+          <span className="pointer-events-none absolute left-0 right-0 top-[27px] h-[2px] bg-accent/50 max-[1100px]:hidden" aria-hidden="true" data-reveal="rule" data-reveal-delay="200" />
+          <span className="pointer-events-none absolute bottom-0 left-[27px] top-0 hidden w-[2px] bg-accent/50 max-[560px]:block" aria-hidden="true" data-reveal="rule-y" data-reveal-delay="200" />
           {PROCESS.map((_, index) => {
             const [title, description] = copy.steps[index];
             return (
-              <li className="group relative min-h-[245px] overflow-hidden rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_8px_24px_rgba(20,35,58,.04)] transition duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_18px_40px_rgba(20,35,58,.09)] dark:border-white/10 dark:bg-[#1b293d] max-[1100px]:min-h-[220px] max-[800px]:min-h-0" key={title}>
-                  <span className="pointer-events-none absolute right-5 top-2 font-display text-6xl font-semibold leading-none tracking-[-.08em] text-ink/[.035] dark:text-white/[.04]" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
+              <li className="group relative max-[560px]:pb-10 max-[560px]:pl-20" key={title} data-reveal="up" data-reveal-delay={index * 130}>
+                <span className="relative z-10 mb-7 grid h-[54px] w-[54px] place-items-center border-2 border-accent bg-paper text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-paper dark:bg-ink-deep dark:text-accent-soft dark:group-hover:bg-accent max-[560px]:absolute max-[560px]:left-0 max-[560px]:top-0 max-[560px]:mb-0">
+                  <StepIcon index={index} />
                 </span>
-                  <span className="mb-8 grid h-[58px] w-[58px] place-items-center rounded-2xl bg-accent/10 text-accent transition duration-300 group-hover:-rotate-3 group-hover:bg-accent group-hover:text-white dark:bg-accent/20">
-                    <StepIcon index={index} />
-                  </span>
-                <h3 className="mb-2 text-lg font-semibold tracking-tight">{title}</h3>
-                <p className="mb-0 text-sm leading-relaxed text-muted dark:text-slate-300">{description}</p>
+                <p className="mb-2 font-display text-[1.6rem] italic leading-none text-accent dark:text-accent-soft">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mb-2.5 text-[.88rem] font-extrabold uppercase tracking-[.12em]">{title}</h3>
+                <p className="mb-0 max-w-[260px] text-[.92rem] leading-relaxed text-muted dark:text-paper/70">{description}</p>
               </li>
             );
           })}

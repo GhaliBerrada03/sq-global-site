@@ -59,3 +59,44 @@ public/
   videos/           Website presentation video
 ```
 
+
+## Redesign (December 2026)
+
+Full visual redesign built around the logo in `public/images/logo-transparent.png`.
+The palette was sampled from the logo pixels:
+
+- Navy `#162743` — dominant color of "GLOBAL ÉQUIPEMENT", the rules and the tagline
+  (deep shade `#0d1a2e` for dark bands)
+- Burgundy `#651c24` — dominant color of the serif "SQ" monogram
+  (deep `#4a1219`, soft `#d9a7ad` for text on navy)
+- Warm stone neutrals — ivory `#f7f2e9`, sand `#ece2d2`, line `#d9cbb6`
+
+Design idea: architectural editorial. Elegant serif display type (Georgia / Times
+system stack, echoing the "SQ" monogram and the italic logo tagline) mixed with
+strong uppercase sans labels (echoing "GLOBAL ÉQUIPEMENT"), italic burgundy accent
+words, square corners, thin rules and numbered sections. Full-bleed photographic
+hero with the logo tagline and a facts strip (5 expertises, 17 projects, 360°,
+Marrakech), a burgundy trades marquee, alternating numbered expertise rows,
+sharp project grid with the featured villa journey, a timeline process section,
+and a navy-to-burgundy contact closing section. All content, routes, FR/EN copy,
+filters, lightbox, carousel, video and theme/language toggles are preserved.
+
+Run it the same way as before: `npm install`, then `npm run dev`
+(or `npm run build` + `npm run start` for production).
+
+### Motion + journey update
+
+Scroll animations (no library): one-way IntersectionObserver reveals
+(`data-reveal` variants in `app/globals.css`, driven by
+`app/components/ScrollEffects.tsx`) — fade/rise for sections and cards with
+stagger, clip-path image reveals, burgundy eyebrow/timeline rules drawing in,
+subtle parallax on the hero photo and contact monogram, and count-up hero
+stats (05 / 17 / 360°). Content is visible by default: the reveal hiding is
+only enabled by an inline script when JS runs and `prefers-reduced-motion`
+is off, and revealed elements never hide again.
+
+Featured journey rebuilt: cinematic crossfade stage with slow Ken Burns,
+ivory step panel with oversized serif numeral, and a clickable thumbnail
+timeline rail of all 11 stages (numbered, labelled, progress fill, completed
+checks, auto-scrolls on mobile). Autoplay/pause, hover pause, swipe,
+prev/next, arrow keys, zoom lightbox and FR/EN copy are preserved.

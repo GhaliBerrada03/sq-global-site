@@ -3,8 +3,14 @@ import Projects from "../components/Projects";
 import Footer from "../components/Footer";
 
 export const metadata = {
-  title: "Nos projets | SQ Global Équipement",
-  description: "Découvrez une sélection de réalisations, chantiers et conceptions 3D.",
+  title: "Réalisations et chantiers à Marrakech",
+  description:
+    "Parcourez les projets de SQ Global Équipement : villas, riads, piscines, chantiers et conceptions 3D réalisés à Marrakech.",
+  openGraph: {
+    title: "Réalisations et chantiers à Marrakech | SQ Global Équipement",
+    description:
+      "Villas, riads, piscines, chantiers et conceptions 3D : découvrez les projets de SQ Global Équipement.",
+  },
 };
 
 export default function ProjectsPage() {

@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { PROJECTS } from "../data/site";
 import { MESSAGES } from "../data/messages";
 import { useLanguage } from "./LanguageProvider";
 import { ArrowIcon } from "./Icons";
+import ProjectJourney from "./ProjectJourney";
 
 type Project = (typeof PROJECTS)[number];
 type ZoomProject = [file: string, title: string] | null;
@@ -16,6 +18,7 @@ export default function Projects() {
   const copy = MESSAGES[locale].projects;
   const [category, setCategory] = useState<ProjectFilter>("all");
   const [zoom, setZoom] = useState<ZoomProject>(null);
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
   const categories: { key: ProjectFilter; label: string }[] = [
     { key: "all", label: copy.filters.all },
     { key: "realizations", label: copy.filters.realizations },
@@ -32,6 +35,10 @@ export default function Projects() {
     if (category !== "all" && category !== typeKey) return [];
     return [{ file: project[0], title: copy.items[index], type: copy.types[typeKey] }];
   });
+
+  useEffect(() => {
+    setPortalRoot(document.body);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = zoom ? "hidden" : "";
@@ -97,12 +104,14 @@ export default function Projects() {
           </button>
         ))}
       </div>
+      <ProjectJourney />
       </div>
-      {zoom && (
-        <div className="fixed inset-0 z-[100] grid place-items-center bg-black/95 px-5 pb-5 pt-[60px] max-[480px]:px-[10px] max-[480px]:pb-[10px] max-[480px]:pt-[54px]" role="dialog" aria-modal="true" aria-label={zoom[1]} onClick={() => setZoom(null)}>
+      {zoom && portalRoot && createPortal(
+        <div className="fixed inset-0 z-[110] grid place-items-center bg-black/95 px-5 pb-5 pt-[60px] max-[480px]:px-[10px] max-[480px]:pb-[10px] max-[480px]:pt-[54px]" role="dialog" aria-modal="true" aria-label={zoom[1]} onClick={() => setZoom(null)}>
           <button className="absolute right-6 top-[18px] rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-ink" onClick={() => setZoom(null)} aria-label={copy.close}>{copy.close} ×</button>
-          <img className="max-h-[82vh] max-w-[92vw] object-contain" src={`/images/${zoom[0]}.webp`} alt={zoom[1]} onClick={(event) => event.stopPropagation()} />
-        </div>
+          <img className="max-h-[82vh] max-w-[92vw] object-contain" src={`/images/${zoom[0]}.webp`} alt={zoom[1]} loading="eager" fetchPriority="high" onClick={(event) => event.stopPropagation()} />
+        </div>,
+        portalRoot,
       )}
     </section>
   );

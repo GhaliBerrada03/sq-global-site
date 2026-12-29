@@ -1,0 +1,312 @@
+import type { Locale } from "../lib/i18n";
+
+/**
+ * Copy for every "reach out" surface: navbar actions, the hero project picker,
+ * the contact page, the home call-to-action band and the always-visible
+ * quick actions. Kept apart from messages.ts so the contact flow reads as one unit.
+ */
+
+type ProjectType = { id: string; label: string };
+
+type ReachCopy = {
+  nav: {
+    links: { expertise: string; projects: string; process: string; contact: string };
+    quote: string;
+    call: string;
+    whatsapp: string;
+    menuTitle: string;
+    menuReach: string;
+  };
+  hero: {
+    eyebrow: string;
+    titleFirst: string;
+    titleSecond: string;
+    description: string;
+    quote: string;
+    reassurance: string;
+    watch: string;
+    callLabel: string;
+    proofs: [string, string][];
+    badge: string;
+    stats: string;
+    timelapse: { label: string; steps: string[]; done: string; replay: string; alt: string };
+  };
+  projectTypes: ProjectType[];
+  page: {
+    eyebrow: string;
+    titleFirst: string;
+    titleSecond: string;
+    intro: string;
+    channelsTitle: string;
+    whatsappTitle: string;
+    whatsappText: string;
+    whatsappAction: string;
+    callTitle: string;
+    callText: string;
+    emailTitle: string;
+    emailText: string;
+    formEyebrow: string;
+    formTitle: string;
+    formIntro: string;
+    name: string;
+    namePlaceholder: string;
+    phone: string;
+    phonePlaceholder: string;
+    projectType: string;
+    location: string;
+    locationPlaceholder: string;
+    message: string;
+    messagePlaceholder: string;
+    sendWhatsapp: string;
+    sendEmail: string;
+    privacy: string;
+    missing: string;
+    peopleTitle: string;
+    manager: string;
+    officeTitle: string;
+    address: string;
+    directions: string;
+    nextTitle: string;
+    next: [string, string][];
+    emailSubject: string;
+    composed: {
+      greeting: string;
+      name: string;
+      phone: string;
+      project: string;
+      location: string;
+      message: string;
+    };
+  };
+  band: {
+    eyebrow: string;
+    titleFirst: string;
+    titleSecond: string;
+    text: string;
+    quote: string;
+    whatsapp: string;
+    call: string;
+  };
+  quick: { call: string; whatsapp: string; quote: string; floating: string; whatsappMessage: string };
+};
+
+export const REACH: Record<Locale, ReachCopy> = {
+  fr: {
+    nav: {
+      links: { expertise: "Expertises", projects: "Projets", process: "Méthode", contact: "Contact" },
+      quote: "Demander un devis",
+      call: "Appeler",
+      whatsapp: "WhatsApp",
+      menuTitle: "Menu",
+      menuReach: "Une question sur votre projet ?",
+    },
+    hero: {
+      eyebrow: "Construction & aménagement · Marrakech",
+      titleFirst: "Votre villa,",
+      titleSecond: "de l’idée à la clé remise.",
+      description: "Une seule équipe s’occupe de tout : plan 3D, construction, piscine et finitions. Un devis clair poste par poste et un suivi régulier : vous savez toujours où en est votre projet.",
+      quote: "Recevoir mon devis",
+      reassurance: "Sans engagement",
+      watch: "Voir une villa se construire",
+      callLabel: "Ou appelez",
+      proofs: [
+        ["Plan 3D avant travaux", "Vous voyez votre villa avant le premier coup de pelle."],
+        ["Devis poste par poste", "Un budget clair dès le départ."],
+        ["Un seul interlocuteur", "Tous les corps de métier, une équipe."],
+      ],
+      badge: "Conception · Construction · Marrakech · ",
+      stats: "projets en images",
+      timelapse: {
+        label: "Chantier réel · Villa à Marrakech",
+        steps: ["Fondations", "Élévation des murs", "Coffrage & dalle", "Structure", "Villa livrée"],
+        done: "De la dalle à la villa livrée",
+        replay: "Revoir",
+        alt: "Construction d’une villa à Marrakech par SQ Global Équipement",
+      },
+    },
+    projectTypes: [
+      { id: "villa", label: "Villa" },
+      { id: "riad", label: "Riad" },
+      { id: "piscine", label: "Piscine" },
+      { id: "renovation", label: "Rénovation" },
+      { id: "amenagement", label: "Aménagement" },
+      { id: "chr", label: "Cuisine pro / CHR" },
+      { id: "autre", label: "Autre" },
+    ],
+    page: {
+      eyebrow: "Contact & devis",
+      titleFirst: "Parlons de",
+      titleSecond: "votre projet.",
+      intro: "Le plus simple : un message WhatsApp ou un appel. Vous pouvez aussi remplir le formulaire ci-dessous, il prépare le message pour vous.",
+      channelsTitle: "Nous joindre directement",
+      whatsappTitle: "WhatsApp",
+      whatsappText: "Envoyez un message, des photos ou un plan.",
+      whatsappAction: "Ouvrir WhatsApp",
+      callTitle: "Téléphone",
+      callText: "Appelez l’une de nos lignes.",
+      emailTitle: "E-mail",
+      emailText: "Pour un dossier ou des documents.",
+      formEyebrow: "Demande de devis",
+      formTitle: "Décrivez votre projet en une minute.",
+      formIntro: "Le formulaire compose le message ; vous l’envoyez par WhatsApp ou par e-mail.",
+      name: "Votre nom",
+      namePlaceholder: "Prénom et nom",
+      phone: "Votre téléphone",
+      phonePlaceholder: "06 …",
+      projectType: "Type de projet",
+      location: "Lieu du projet",
+      locationPlaceholder: "Marrakech, quartier…",
+      message: "Votre projet",
+      messagePlaceholder: "Surface, état actuel, délais souhaités, questions…",
+      sendWhatsapp: "Envoyer sur WhatsApp",
+      sendEmail: "Envoyer par e-mail",
+      privacy: "Rien n’est enregistré sur ce site : le message part depuis votre WhatsApp ou votre messagerie.",
+      missing: "Indiquez au moins votre nom et le type de projet ou un message.",
+      peopleTitle: "Vos interlocuteurs",
+      manager: "Gérant",
+      officeTitle: "Notre bureau",
+      address: "Bureau N°1 RDC, Ensemble Dar El Hamra 3, Imm. B, Av. Allal El Fassi, Marrakech",
+      directions: "Itinéraire",
+      nextTitle: "Et ensuite ?",
+      next: [
+        ["Premier échange", "Nous revenons vers vous pour comprendre votre besoin."],
+        ["Visite & étude", "Visite du lieu si nécessaire, puis premières orientations et plan 3D."],
+        ["Devis détaillé", "Une estimation claire, poste par poste, avant tout engagement."],
+      ],
+      emailSubject: "Demande de devis",
+      composed: {
+        greeting: "Bonjour SQ Global Équipement,",
+        name: "Nom",
+        phone: "Téléphone",
+        project: "Projet",
+        location: "Lieu",
+        message: "Message",
+      },
+    },
+    band: {
+      eyebrow: "Parlons de votre projet",
+      titleFirst: "Un projet en tête ?",
+      titleSecond: "Écrivez-nous.",
+      text: "Un message suffit pour démarrer : nous vous recontactons pour en parler, puis préparer une étude et un devis détaillé.",
+      quote: "Demander un devis",
+      whatsapp: "WhatsApp",
+      call: "Appeler",
+    },
+    quick: {
+      call: "Appeler",
+      whatsapp: "WhatsApp",
+      quote: "Devis",
+      floating: "Écrire sur WhatsApp",
+      whatsappMessage: "Bonjour SQ Global Équipement, je souhaite parler d’un projet.",
+    },
+  },
+  en: {
+    nav: {
+      links: { expertise: "Services", projects: "Projects", process: "Process", contact: "Contact" },
+      quote: "Request a quote",
+      call: "Call",
+      whatsapp: "WhatsApp",
+      menuTitle: "Menu",
+      menuReach: "A question about your project?",
+    },
+    hero: {
+      eyebrow: "Construction & design · Marrakech",
+      titleFirst: "Your villa,",
+      titleSecond: "from idea to keys in hand.",
+      description: "One team handles everything: 3D plan, construction, pool and finishes. A clear, itemised quote and regular updates, so you always know where your project stands.",
+      quote: "Get my quote",
+      reassurance: "No commitment",
+      watch: "Watch a villa being built",
+      callLabel: "Or call",
+      proofs: [
+        ["3D plan before work starts", "See your villa before the first dig."],
+        ["Itemised quote", "A clear budget from day one."],
+        ["One point of contact", "Every trade, one team."],
+      ],
+      badge: "Design · Construction · Marrakech · ",
+      stats: "projects in pictures",
+      timelapse: {
+        label: "Real build · Villa in Marrakech",
+        steps: ["Foundations", "Walls going up", "Formwork & slab", "Structure", "Villa delivered"],
+        done: "From slab to finished villa",
+        replay: "Replay",
+        alt: "A villa in Marrakech being built by SQ Global Équipement",
+      },
+    },
+    projectTypes: [
+      { id: "villa", label: "Villa" },
+      { id: "riad", label: "Riad" },
+      { id: "piscine", label: "Pool" },
+      { id: "renovation", label: "Renovation" },
+      { id: "amenagement", label: "Interior & exterior" },
+      { id: "chr", label: "Commercial kitchen" },
+      { id: "autre", label: "Other" },
+    ],
+    page: {
+      eyebrow: "Contact & quotes",
+      titleFirst: "Let’s talk about",
+      titleSecond: "your project.",
+      intro: "The easiest way is a WhatsApp message or a call. You can also fill in the form below and it will write the message for you.",
+      channelsTitle: "Reach us directly",
+      whatsappTitle: "WhatsApp",
+      whatsappText: "Send a message, photos or a plan.",
+      whatsappAction: "Open WhatsApp",
+      callTitle: "Phone",
+      callText: "Call any of our lines.",
+      emailTitle: "Email",
+      emailText: "For files and documents.",
+      formEyebrow: "Quote request",
+      formTitle: "Describe your project in a minute.",
+      formIntro: "The form writes the message; you send it by WhatsApp or email.",
+      name: "Your name",
+      namePlaceholder: "First and last name",
+      phone: "Your phone",
+      phonePlaceholder: "+212 6 …",
+      projectType: "Project type",
+      location: "Project location",
+      locationPlaceholder: "Marrakech, area…",
+      message: "Your project",
+      messagePlaceholder: "Size, current state, timing, questions…",
+      sendWhatsapp: "Send on WhatsApp",
+      sendEmail: "Send by email",
+      privacy: "Nothing is stored on this site: the message is sent from your own WhatsApp or email app.",
+      missing: "Please add at least your name and a project type or a message.",
+      peopleTitle: "Your contacts",
+      manager: "Managing Director",
+      officeTitle: "Our office",
+      address: "Office 1, Ground Floor, Dar El Hamra 3 Complex, Building B, Allal El Fassi Avenue, Marrakech",
+      directions: "Directions",
+      nextTitle: "What happens next?",
+      next: [
+        ["First conversation", "We get back to you to understand what you need."],
+        ["Visit & study", "A site visit if needed, then first directions and a 3D plan."],
+        ["Detailed quote", "A clear estimate, item by item, before you commit."],
+      ],
+      emailSubject: "Quote request",
+      composed: {
+        greeting: "Hello SQ Global Équipement,",
+        name: "Name",
+        phone: "Phone",
+        project: "Project",
+        location: "Location",
+        message: "Message",
+      },
+    },
+    band: {
+      eyebrow: "Let’s talk about your project",
+      titleFirst: "Have a project in mind?",
+      titleSecond: "Write to us.",
+      text: "One message is enough to start: we’ll get back to you to talk it through, then prepare a study and a detailed quote.",
+      quote: "Request a quote",
+      whatsapp: "WhatsApp",
+      call: "Call",
+    },
+    quick: {
+      call: "Call",
+      whatsapp: "WhatsApp",
+      quote: "Quote",
+      floating: "Message us on WhatsApp",
+      whatsappMessage: "Hello SQ Global Équipement, I’d like to talk about a project.",
+    },
+  },
+};

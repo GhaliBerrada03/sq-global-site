@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { MESSAGES } from "../data/messages";
 import { useLanguage } from "./LanguageProvider";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ onDark = false }: { onDark?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme();
   const { locale } = useLanguage();
   const [mounted, setMounted] = useState(false);
@@ -17,7 +17,7 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-ink/25 text-ink transition-colors hover:border-accent hover:text-accent dark:border-white/30 dark:text-paper dark:hover:border-accent-soft dark:hover:text-accent-soft max-[360px]:h-9 max-[360px]:w-9"
+      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center border transition-colors max-[360px]:h-9 max-[360px]:w-9 ${onDark ? "border-paper/40 text-paper hover:border-accent-soft hover:text-accent-soft" : "border-ink/25 text-ink hover:border-accent hover:text-accent dark:border-white/30 dark:text-paper dark:hover:border-accent-soft dark:hover:text-accent-soft"}`}
       aria-label={isDark ? copy.switchToLight : copy.switchToDark}
       aria-pressed={isDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}

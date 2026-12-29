@@ -1,27 +1,42 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
 import { MESSAGES } from "../data/messages";
+import { LOCALES, LOCALE_COOKIE, localizePath, stripLocale } from "../lib/i18n";
+import type { Locale } from "../lib/i18n";
 
-export default function LanguageToggle() {
-  const { locale, setLocale } = useLanguage();
+function rememberLocale(locale: Locale) {
+  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
+}
+
+export default function LanguageToggle({ onDark = false }: { onDark?: boolean }) {
+  const { locale } = useLanguage();
+  const pathname = usePathname();
+  const basePath = stripLocale(pathname ?? "/");
   const label = MESSAGES[locale].nav.languageLabel;
 
   return (
-    <div className="inline-flex items-stretch border border-ink/25 dark:border-white/30" role="group" aria-label={label}>
-      {(["fr", "en"] as const).map((option) => (
-        <button
-          className={`px-2.5 py-2 text-[.68rem] font-extrabold uppercase tracking-widest transition-colors max-[360px]:px-2 ${locale === option ? "bg-ink text-paper dark:bg-paper dark:text-ink" : "text-ink/60 hover:text-accent dark:text-paper/60 dark:hover:text-accent-soft"}`}
+    <div className={`inline-flex items-stretch border ${onDark ? "border-paper/40" : "border-ink/25 dark:border-white/30"}`} role="group" aria-label={label}>
+      {LOCALES.map((option) => (
+        <Link
+          className={`px-2.5 py-2 text-[.68rem] font-extrabold uppercase tracking-widest transition-colors max-[360px]:px-2 ${locale === option ? (onDark ? "bg-paper text-ink" : "bg-ink text-paper dark:bg-paper dark:text-ink") : onDark ? "text-paper/70 hover:text-accent-soft" : "text-ink/60 hover:text-accent dark:text-paper/60 dark:hover:text-accent-soft"}`}
           key={option}
-          type="button"
-          aria-pressed={locale === option}
+          href={localizePath(option, basePath)}
+          hrefLang={option}
+          lang={option}
+          aria-current={locale === option ? "true" : undefined}
+          scroll={false}
+          // A prefetch made before the cookie changes could cache the old redirect.
+          prefetch={false}
           onClick={(event) => {
             event.stopPropagation();
-            setLocale(option);
+            rememberLocale(option);
           }}
         >
           {option}
-        </button>
+        </Link>
       ))}
     </div>
   );

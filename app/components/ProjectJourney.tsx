@@ -2,22 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
+import { JOURNEY } from "../data/site";
 import { MESSAGES } from "../data/messages";
 import { useLanguage } from "./LanguageProvider";
 
-const photos = [
-  { file: "featured-villa-01.webp", step: 0 },
-  { file: "featured-villa-02.webp", step: 1 },
-  { file: "featured-villa-03.webp", step: 2 },
-  { file: "featured-villa-04.webp", step: 3 },
-  { file: "featured-villa-05.webp", step: 4 },
-  { file: "featured-villa-06.webp", step: 5 },
-  { file: "featured-villa-07.webp", step: 6 },
-  { file: "featured-villa-08.webp", step: 7 },
-  { file: "featured-villa-09.webp", step: 8 },
-  { file: "featured-villa-10.webp", step: 9 },
-  { file: "featured-villa-cover.webp", step: 10 },
-];
+const photos = JOURNEY;
 
 const AUTOPLAY_MS = 6500;
 
@@ -40,7 +30,7 @@ export default function ProjectJourney() {
   const railRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const activePhoto = photos[activeIndex];
-  const activeTitle = copy.steps[activePhoto.step];
+  const activeTitle = activePhoto.title[locale];
   const isFinal = activeIndex === photos.length - 1;
   const autoplayRunning = isVisible && !isPaused && !isHovering && !prefersReducedMotion && zoom === null;
 
@@ -171,13 +161,13 @@ export default function ProjectJourney() {
               onTouchEnd={(event) => finishSwipe(event.changedTouches[0]?.clientX)}
               aria-live={isPaused || prefersReducedMotion || zoom !== null ? "polite" : "off"}
             >
-              {photos.map(({ file, step }, index) => {
-                const title = copy.steps[step];
-                const alt = step === photos.length - 1 ? copy.coverAlt : title;
+              {photos.map(({ image, title: stepTitle }, index) => {
+                const title = stepTitle[locale];
+                const alt = index === photos.length - 1 ? copy.coverAlt : title;
                 const isActive = index === activeIndex;
                 return (
                   <div
-                    key={file}
+                    key={image.src}
                     className={`absolute inset-0 transition-opacity duration-[900ms] ease-out motion-reduce:transition-none ${
                       isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
                     }`}
@@ -186,26 +176,27 @@ export default function ProjectJourney() {
                     aria-label={`${copy.stepLabel} ${index + 1} ${copy.of} ${photos.length}: ${title}`}
                     aria-hidden={!isActive}
                   >
-                    <img
+                    <Image
                       className={`h-full w-full object-cover ${isActive && !prefersReducedMotion ? "journey-kenburns" : ""}`}
-                      src={`/images/${file}`}
+                      src={image.src}
                       alt={isActive ? alt : ""}
-                      loading={index === 0 ? "eager" : "lazy"}
+                      fill
+                      sizes="(min-width: 1024px) 62vw, 100vw"
                     />
                   </div>
                 );
               })}
               <span className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-ink-deep/75 via-transparent to-ink-deep/25" />
-              <span className="absolute left-5 top-5 z-30 inline-flex items-center gap-2.5 bg-ink-deep/75 px-3.5 py-2 text-[.62rem] font-bold uppercase tracking-[.16em] text-white backdrop-blur-md sm:left-7 sm:top-7">
+              <span className="absolute left-5 top-5 z-30 inline-flex items-center gap-2.5 bg-ink-deep/90 px-3.5 py-2 text-[.62rem] font-bold uppercase tracking-[.16em] text-white sm:left-7 sm:top-7">
                 <span className="h-1.5 w-1.5 bg-accent-soft" />
                 {copy.stepLabel} {String(activeIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
               </span>
               {/* Before → after anchors */}
               <span className="absolute bottom-5 left-5 z-30 hidden font-display text-[.95rem] italic text-white/85 sm:block">
-                {copy.steps[0]}
+                {photos[0].title[locale]}
               </span>
               <span className="absolute bottom-5 right-5 z-30 hidden font-display text-[.95rem] italic text-accent-soft sm:block">
-                {copy.steps[photos.length - 1]}
+                {photos[photos.length - 1].title[locale]}
               </span>
               {/* Autoplay progress */}
               <span className="absolute inset-x-0 bottom-0 z-30 h-[3px] bg-white/15" aria-hidden="true">
@@ -237,7 +228,7 @@ export default function ProjectJourney() {
                   {activeTitle}
                 </h4>
                 <p className="mb-0 text-sm leading-7 text-muted dark:text-paper/70 sm:text-[.95rem] sm:leading-8">
-                  {copy.descriptions[activePhoto.step]}
+                  {activePhoto.description[locale]}
                 </p>
                 {isFinal && (
                   <p className="mt-5 border-l-2 border-accent pl-4 font-display text-[1.05rem] italic leading-relaxed text-ink dark:text-paper">
@@ -302,29 +293,31 @@ export default function ProjectJourney() {
               ref={railRef}
               className="journey-rail flex gap-0 overflow-x-auto scroll-smooth lg:grid lg:grid-cols-11 lg:overflow-visible"
             >
-              {photos.map(({ file, step }, index) => {
+              {photos.map(({ image, title }, index) => {
                 const isActive = index === activeIndex;
                 const isDone = index < activeIndex;
                 return (
                   <button
                     type="button"
-                    key={file}
+                    key={image.src}
                     data-active={isActive}
                     onClick={() => moveTo(index)}
-                    aria-label={`${copy.goToStep} ${index + 1}: ${copy.steps[step]}`}
+                    aria-label={`${copy.goToStep} ${index + 1}: ${title[locale]}`}
                     aria-current={isActive ? "step" : undefined}
                     className={`group relative min-h-[44px] w-[118px] shrink-0 border-r border-white/10 p-2.5 text-left transition-colors last:border-r-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-soft lg:w-auto ${
                       isActive ? "bg-accent" : "hover:bg-white/[.06]"
                     }`}
                   >
                     <span className="relative block overflow-hidden">
-                      <img
+                      <Image
                         className={`aspect-[16/10] w-full object-cover transition duration-500 motion-reduce:transition-none ${
                           isActive ? "" : "opacity-55 saturate-[.65] group-hover:opacity-90 group-hover:saturate-100"
                         }`}
-                        src={`/images/${file}`}
+                        src={image.src}
+                        width={image.width}
+                        height={image.height}
+                        sizes="140px"
                         alt=""
-                        loading="lazy"
                       />
                       {isDone && !isActive && (
                         <span className="absolute right-1 top-1 grid h-4 w-4 place-items-center bg-accent text-[.55rem] font-bold text-paper" aria-hidden="true">
@@ -336,7 +329,7 @@ export default function ProjectJourney() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className={`mt-1 block text-[.6rem] font-bold uppercase leading-[1.45] tracking-[.08em] ${isActive ? "text-paper" : "text-white/55 group-hover:text-white/85"}`}>
-                      {copy.steps[step]}
+                      {title[locale]}
                     </span>
                   </button>
                 );
@@ -352,7 +345,7 @@ export default function ProjectJourney() {
           className="fixed inset-0 z-[110] grid place-items-center bg-black/95 px-5 pb-5 pt-[60px] max-[480px]:px-[10px] max-[480px]:pb-[10px] max-[480px]:pt-[54px]"
           role="dialog"
           aria-modal="true"
-          aria-label={copy.steps[photos[zoom].step]}
+          aria-label={photos[zoom].title[locale]}
           onClick={() => setZoom(null)}
         >
           <button
@@ -364,16 +357,20 @@ export default function ProjectJourney() {
             {copy.close} ×
           </button>
           <figure className="m-0 max-w-[92vw]">
-            <img
-              className="max-h-[78vh] w-full object-contain"
-              src={`/images/${photos[zoom].file}`}
-              alt={photos[zoom].step === photos.length - 1 ? copy.coverAlt : copy.steps[photos[zoom].step]}
-              loading="eager"
-              fetchPriority="high"
+            <Image
+              key={photos[zoom].image.src}
+              className="h-auto max-h-[78vh] w-full object-contain"
+              src={photos[zoom].image.src}
+              width={photos[zoom].image.width}
+              height={photos[zoom].image.height}
+              sizes="92vw"
+              quality={85}
+              alt={zoom === photos.length - 1 ? copy.coverAlt : photos[zoom].title[locale]}
+              priority
               onClick={(event) => event.stopPropagation()}
             />
             <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-paper">
-              <span className="font-display text-lg italic">{copy.steps[photos[zoom].step]}</span>
+              <span className="font-display text-lg italic">{photos[zoom].title[locale]}</span>
               <span className="text-xs font-bold uppercase tracking-[.16em] text-accent-soft">
                 {copy.stepLabel} {String(zoom + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
               </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MESSAGES } from "../data/messages";
 import { useLanguage } from "./LanguageProvider";
 
@@ -9,6 +9,25 @@ export default function Video() {
   const copy = MESSAGES[locale].video;
   const video = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  const [near, setNear] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+
+  // The 2.9 MB clip is only fetched once the visitor scrolls close to it.
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "60% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const toggleSound = () => {
     if (!video.current) return;
@@ -41,8 +60,10 @@ export default function Video() {
             {muted ? copy.unmute : copy.mute}
           </button>
         </div>
-        <div className="border border-paper/20 p-2 max-[800px]:p-1.5" data-reveal="clip">
-          <video className="aspect-video max-h-[72svh] w-full bg-black object-cover" ref={video} src="/videos/pub.mp4" autoPlay muted loop playsInline controls />
+        <div data-depth ref={frame}>
+        <div className="border border-paper/20 p-2 shadow-[0_40px_90px_rgba(0,0,0,.45)] max-[800px]:p-1.5" data-reveal="clip">
+          <video className="aspect-video max-h-[72svh] w-full bg-black object-cover" ref={video} src={near ? "/videos/pub.mp4" : undefined} autoPlay muted loop playsInline controls preload="none" />
+        </div>
         </div>
       </div>
     </section>

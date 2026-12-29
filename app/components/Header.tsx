@@ -1,75 +1,212 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowIcon } from "./Icons";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 import { useLanguage } from "./LanguageProvider";
 import { MESSAGES } from "../data/messages";
+import { REACH } from "../data/reach";
+import { COMPANY } from "../data/site";
+import { stripLocale } from "../lib/i18n";
+import { PRIMARY_PHONE, telUrl, whatsappUrl } from "../lib/contact";
 
-export default function Header() {
+const ICON = "fill-none stroke-current [stroke-width:1.8]";
+
+/**
+ * Floating glass navbar. `overlay`: it floats transparently over the dark home
+ * hero and turns solid on scroll; elsewhere it is solid from the start.
+ * Contact is always one tap away: phone number + quote on desktop,
+ * call button + full-screen menu with WhatsApp/call on mobile.
+ */
+export default function Header({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
-  const { locale } = useLanguage();
-  const copy = MESSAGES[locale].nav;
+  const [scrolled, setScrolled] = useState(false);
+  const { locale, localize } = useLanguage();
+  const pathname = stripLocale(usePathname() ?? "/");
+  const nav = MESSAGES[locale].nav;
+  const copy = REACH[locale].nav;
   const links = [
-    { href: "/#expertises", label: copy.expertise, num: "01" },
-    { href: "/#projets", label: copy.projects, num: "02" },
-    { href: "/#methode", label: copy.process, num: "03" },
-    { href: "/#contact", label: copy.contact, num: "04" },
+    { path: "/expertises", label: copy.links.expertise },
+    { path: "/projets", label: copy.links.projects },
+    { path: "/processus", label: copy.links.process },
+    { path: "/contact", label: copy.links.contact },
   ];
 
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  // Full-screen menu: lock page scroll, close on Escape and on navigation.
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  useEffect(() => setOpen(false), [pathname]);
+
+  const onDark = overlay && !scrolled;
+
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-accent bg-paper/95 backdrop-blur-md dark:border-accent-soft/60 dark:bg-ink-deep/95">
-      <div className="relative mx-auto flex h-[76px] w-full max-w-[1500px] items-center justify-between gap-4 px-[4.5vw] max-[800px]:h-[64px] max-[800px]:px-5 max-[480px]:px-4">
-        <Link href="/#top" className="shrink-0" aria-label={copy.logoLabel} onClick={() => setOpen(false)}>
-          <span className="block dark:bg-paper dark:px-2 dark:py-1">
-            <img className="h-[52px] w-auto max-[800px]:h-[42px] max-[360px]:h-9" src="/images/logo-transparent.png" alt="SQ Global Équipement" />
-          </span>
+    <header className={`${overlay ? "fixed" : "sticky"} inset-x-0 top-0 z-50 px-3 pt-3 max-[800px]:px-2 max-[800px]:pt-2`}>
+      <div
+        className={`mx-auto flex max-w-[1500px] items-center gap-4 border px-5 transition-[height,background-color,border-color,box-shadow] duration-500 max-[800px]:px-3 ${
+          scrolled ? "h-[60px]" : "h-[70px] max-[800px]:h-[60px]"
+        } ${
+          onDark
+            ? "border-white/15 bg-ink-deep/35 text-paper"
+            : "border-line bg-paper/95 text-ink shadow-[0_14px_40px_rgba(13,26,46,.12)] dark:border-white/10 dark:bg-ink-deep/95 dark:text-paper"
+        }`}
+      >
+        <Link href={localize("/")} className="relative shrink-0" aria-label={nav.logoLabel}>
+          {/* Transparent logo marks: ivory/rose on dark grounds, navy/burgundy on light. */}
+          <Image
+            className={`h-9 w-auto max-[800px]:h-7 ${onDark ? "block" : "hidden dark:block"}`}
+            src={COMPANY.mark.onDark.src}
+            width={COMPANY.mark.onDark.width}
+            height={COMPANY.mark.onDark.height}
+            sizes="170px"
+            alt={COMPANY.name}
+            priority
+          />
+          <Image
+            className={`h-9 w-auto max-[800px]:h-7 ${onDark ? "hidden" : "block dark:hidden"}`}
+            src={COMPANY.mark.onLight.src}
+            width={COMPANY.mark.onLight.width}
+            height={COMPANY.mark.onLight.height}
+            sizes="170px"
+            alt={COMPANY.name}
+            priority
+          />
         </Link>
 
-        <nav
-          className={`absolute inset-x-0 top-full z-20 flex-col border-b-2 border-accent bg-paper px-5 py-2 shadow-[0_24px_50px_rgba(13,26,46,.18)] dark:bg-ink-deep min-[1101px]:static min-[1101px]:flex min-[1101px]:flex-row min-[1101px]:items-center min-[1101px]:gap-8 min-[1101px]:border-0 min-[1101px]:bg-transparent min-[1101px]:p-0 min-[1101px]:shadow-none ${open ? "flex" : "hidden"}`}
-          aria-label={copy.mainLabel}
-          onClick={() => setOpen(false)}
-        >
-          {links.map(({ href, label, num }) => (
-            <Link
-              key={href}
-              className="group flex items-baseline gap-2 border-b border-line py-3.5 text-[.78rem] font-bold uppercase tracking-[.14em] text-ink transition-colors last:border-b-0 hover:text-accent dark:border-white/10 dark:text-paper dark:hover:text-accent-soft min-[1101px]:border-0 min-[1101px]:py-2"
-              href={href}
-            >
-              <span className="font-display text-[.72rem] italic tracking-normal text-accent dark:text-accent-soft">{num}</span>
-              <span className="border-b border-transparent pb-0.5 transition-colors group-hover:border-accent dark:group-hover:border-accent-soft">{label}</span>
-            </Link>
-          ))}
-          <div className="flex items-center justify-between border-t border-line py-3 dark:border-white/10 min-[1101px]:hidden">
-            <LanguageToggle />
-            <ThemeToggle />
-          </div>
+        <nav className="flex flex-1 justify-center gap-8 max-[1100px]:hidden" aria-label={nav.mainLabel}>
+          {links.map(({ path, label }) => {
+            const current = pathname === path;
+            return (
+              <Link
+                key={path}
+                href={localize(path)}
+                aria-current={current ? "page" : undefined}
+                className="group relative py-2 text-[.74rem] font-bold uppercase tracking-[.16em] opacity-85 transition-opacity hover:opacity-100"
+              >
+                {label}
+                <span
+                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-left transition-transform duration-300 ${
+                    onDark ? "bg-accent-soft" : "bg-accent dark:bg-accent-soft"
+                  } ${current ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
+                  aria-hidden="true"
+                />
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-2.5 min-[1101px]:ml-0">
+          <a
+            href={telUrl()}
+            className="inline-flex items-center gap-2 px-2 text-[.8rem] font-bold tracking-wide opacity-90 transition-opacity hover:opacity-100 max-[1279px]:hidden"
+          >
+            <PhoneIcon className={`h-4 w-4 ${ICON}`} />
+            {PRIMARY_PHONE}
+          </a>
           <div className="flex items-center gap-2 max-[1100px]:hidden">
-            <LanguageToggle />
-            <ThemeToggle />
+            <LanguageToggle onDark={onDark} />
+            <ThemeToggle onDark={onDark} />
           </div>
           <Link
-            className="inline-flex min-h-11 items-center gap-2 bg-accent px-5 text-[.75rem] font-bold uppercase tracking-[.12em] text-paper transition-colors hover:bg-ink max-[1100px]:hidden dark:hover:bg-paper dark:hover:text-ink"
-            href="/#contact"
+            href={localize("/contact")}
+            className="inline-flex min-h-11 items-center gap-2 bg-accent px-5 text-[.72rem] font-bold uppercase tracking-[.14em] text-paper transition-colors hover:bg-ink max-[640px]:hidden dark:hover:bg-paper dark:hover:text-ink"
           >
-            {copy.projectCta} <ArrowIcon size={14} />
+            {copy.quote} <ArrowIcon size={14} />
           </Link>
-          <button
-            className="hidden h-11 w-11 shrink-0 flex-col items-center justify-center gap-[6px] border border-ink/25 max-[1100px]:flex dark:border-white/30"
-            type="button"
-            aria-label={open ? copy.closeMenu : copy.openMenu}
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
+          <a
+            href={telUrl()}
+            aria-label={`${copy.call} ${PRIMARY_PHONE}`}
+            className={`grid h-11 w-11 place-items-center border min-[1101px]:hidden ${onDark ? "border-paper/40" : "border-ink/20 dark:border-white/25"}`}
           >
-            <span className={`h-[2px] w-5 bg-ink transition-transform dark:bg-paper ${open ? "translate-y-[4px] rotate-45" : ""}`} />
-            <span className={`h-[2px] w-5 bg-accent transition-transform dark:bg-accent-soft ${open ? "-translate-y-[4px] -rotate-45" : ""}`} />
+            <PhoneIcon className={`h-[18px] w-[18px] ${ICON}`} />
+          </a>
+          <button
+            type="button"
+            className={`flex h-11 w-11 flex-col items-center justify-center gap-[6px] border min-[1101px]:hidden ${onDark ? "border-paper/40" : "border-ink/20 dark:border-white/25"}`}
+            aria-label={nav.openMenu}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen(true)}
+          >
+            <span className="h-[2px] w-5 bg-current" />
+            <span className="h-[2px] w-5 bg-accent dark:bg-accent-soft" />
           </button>
+        </div>
+      </div>
+
+      {/* Full-screen mobile menu */}
+      <div
+        id="site-menu"
+        className={`fixed inset-0 z-[70] flex flex-col bg-ink-deep text-paper transition-[opacity,visibility] duration-300 min-[1101px]:hidden ${
+          open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={copy.menuTitle}
+      >
+        <div className="blueprint pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+        <div className="relative flex h-[76px] items-center justify-between px-5">
+          <Image className="h-7 w-auto" src={COMPANY.mark.onDark.src} width={COMPANY.mark.onDark.width} height={COMPANY.mark.onDark.height} sizes="140px" alt={COMPANY.name} />
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center border border-paper/40 text-2xl leading-none"
+            aria-label={nav.closeMenu}
+            onClick={() => setOpen(false)}
+          >
+            ×
+          </button>
+        </div>
+
+        <nav className="relative flex flex-1 flex-col justify-center gap-1 px-6" aria-label={nav.mainLabel}>
+          {[{ path: "/", label: locale === "fr" ? "Accueil" : "Home" }, ...links].map(({ path, label }, index) => (
+            <Link
+              key={path}
+              href={localize(path)}
+              onClick={() => setOpen(false)}
+              aria-current={pathname === path ? "page" : undefined}
+              className={`flex items-baseline gap-4 border-b border-white/10 py-3.5 font-display text-[clamp(1.9rem,8vw,2.6rem)] leading-tight transition-[transform,opacity] duration-500 aria-[current=page]:italic aria-[current=page]:text-accent-soft ${
+                open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+              }`}
+              style={{ transitionDelay: open ? `${80 + index * 55}ms` : "0ms" }}
+            >
+              <span className="font-display text-sm italic text-accent-soft">{String(index + 1).padStart(2, "0")}</span>
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="relative border-t border-white/10 px-6 pb-8 pt-6">
+          <p className="mb-4 font-display text-lg italic text-paper/80">{copy.menuReach}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <a href={whatsappUrl(REACH[locale].quick.whatsappMessage)} target="_blank" rel="noreferrer" className="inline-flex min-h-[52px] items-center justify-center gap-2 bg-[#1f8f4e] text-[.78rem] font-bold uppercase tracking-[.12em] text-white">
+              <WhatsAppIcon className={`h-5 w-5 ${ICON}`} /> {copy.whatsapp}
+            </a>
+            <a href={telUrl()} className="inline-flex min-h-[52px] items-center justify-center gap-2 bg-accent text-[.78rem] font-bold uppercase tracking-[.12em] text-paper">
+              <PhoneIcon className={`h-5 w-5 ${ICON}`} /> {copy.call}
+            </a>
+          </div>
+          <div className="mt-5 flex items-center justify-between">
+            <LanguageToggle onDark />
+            <ThemeToggle onDark />
+          </div>
         </div>
       </div>
     </header>

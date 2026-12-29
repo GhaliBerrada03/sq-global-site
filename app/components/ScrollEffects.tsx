@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * One-way scroll reveals + subtle parallax.
+ * One-way scroll reveals.
  *
  * Progressive enhancement contract:
  * - Without JS, or with prefers-reduced-motion, <html> never gets
@@ -83,42 +83,10 @@ export default function ScrollEffects() {
       });
     }, 3500);
 
-    // Subtle parallax: transform-only, rAF-throttled, viewport-gated.
-    const parallaxEls = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-parallax]"),
-    );
-    let raf = 0;
-    const applyParallax = () => {
-      raf = 0;
-      const viewportCenter = window.innerHeight / 2;
-      parallaxEls.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom < -80 || rect.top > window.innerHeight + 80) return;
-        const factor = Number(el.dataset.parallax || "0.06");
-        const scale = el.dataset.parallaxScale || "1";
-        const offset = Math.max(
-          -48,
-          Math.min(48, (rect.top + rect.height / 2 - viewportCenter) * factor),
-        );
-        el.style.transform = `translateY(${offset.toFixed(1)}px) scale(${scale})`;
-      });
-    };
-    const queueParallax = () => {
-      if (!raf) raf = window.requestAnimationFrame(applyParallax);
-    };
-    if (parallaxEls.length) {
-      applyParallax();
-      window.addEventListener("scroll", queueParallax, { passive: true });
-      window.addEventListener("resize", queueParallax);
-    }
-
     return () => {
       observer.disconnect();
       mutations.disconnect();
       window.clearTimeout(safety);
-      if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", queueParallax);
-      window.removeEventListener("resize", queueParallax);
     };
   }, []);
 

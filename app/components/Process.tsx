@@ -1,6 +1,5 @@
 "use client";
 
-import { PROCESS } from "../data/site";
 import { MESSAGES } from "../data/messages";
 import { useLanguage } from "./LanguageProvider";
 
@@ -76,10 +75,9 @@ export default function Process() {
         <ol className="relative m-0 grid list-none grid-cols-5 gap-8 p-0 max-[1100px]:grid-cols-3 max-[800px]:grid-cols-2 max-[560px]:grid-cols-1 max-[560px]:gap-0">
           <span className="pointer-events-none absolute left-0 right-0 top-[27px] h-[2px] bg-accent/50 max-[1100px]:hidden" aria-hidden="true" data-reveal="rule" data-reveal-delay="200" />
           <span className="pointer-events-none absolute bottom-0 left-[27px] top-0 hidden w-[2px] bg-accent/50 max-[560px]:block" aria-hidden="true" data-reveal="rule-y" data-reveal-delay="200" />
-          {PROCESS.map((_, index) => {
-            const [title, description] = copy.steps[index];
+          {copy.steps.map(([title, description], index) => {
             return (
-              <li className="group relative max-[560px]:pb-10 max-[560px]:pl-20" key={title} data-reveal="up" data-reveal-delay={index * 130}>
+              <li className="group relative max-[560px]:pb-10 max-[560px]:pl-20" key={title} data-reveal="flip" data-reveal-delay={index * 130}>
                 <span className="relative z-10 mb-7 grid h-[54px] w-[54px] place-items-center border-2 border-accent bg-paper text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-paper dark:bg-ink-deep dark:text-accent-soft dark:group-hover:bg-accent max-[560px]:absolute max-[560px]:left-0 max-[560px]:top-0 max-[560px]:mb-0">
                   <StepIcon index={index} />
                 </span>

@@ -11,7 +11,7 @@ type SiteImage = {
 export const COMPANY = {
   name: "SQ Global Équipement",
   location: "Marrakech",
-  phone: ["06 60 14 41 00", "06 61 42 69 10", "06 61 21 14 20"],
+  phone: ["06 61 21 14 20", "06 60 14 41 00", "06 61 42 69 10"],
   emails: ["seqqaoui.ismail@gmail.com", "bersouf69@gmail.com"],
   address: "Bureau N°1 RDC, Ensemble Dar El Hamra 3, Imm. B, Av. Allal El Fassi, Marrakech",
   logo: { src: "/images/logo-transparent.png", width: 703, height: 243 } satisfies SiteImage,

@@ -18,10 +18,10 @@ export default function LanguageToggle({ onDark = false }: { onDark?: boolean })
   const label = MESSAGES[locale].nav.languageLabel;
 
   return (
-    <div className={`inline-flex items-stretch border ${onDark ? "border-paper/40" : "border-ink/25 dark:border-white/30"}`} role="group" aria-label={label}>
+    <div className={`inline-flex items-stretch overflow-hidden rounded-full border ${onDark ? "border-paper/40" : "border-ink/25 dark:border-white/30"}`} role="group" aria-label={label}>
       {LOCALES.map((option) => (
         <Link
-          className={`px-2.5 py-2 text-[.68rem] font-extrabold uppercase tracking-widest transition-colors max-[360px]:px-2 ${locale === option ? (onDark ? "bg-paper text-ink" : "bg-ink text-paper dark:bg-paper dark:text-ink") : onDark ? "text-paper/70 hover:text-accent-soft" : "text-ink/60 hover:text-accent dark:text-paper/60 dark:hover:text-accent-soft"}`}
+          className={`px-3 py-2 text-[.68rem] font-extrabold uppercase tracking-widest transition-colors max-[360px]:px-2 ${locale === option ? (onDark ? "bg-paper text-ink" : "bg-coal text-paper dark:bg-paper dark:text-ink") : onDark ? "text-paper/70 hover:text-accent-soft" : "text-ink/60 hover:text-accent dark:text-paper/60 dark:hover:text-accent-soft"}`}
           key={option}
           href={localizePath(option, basePath)}
           hrefLang={option}

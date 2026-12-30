@@ -14,17 +14,16 @@ export default function ContactBand() {
   const copy = REACH[locale].band;
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-gradient-to-br from-ink via-ink-deep to-accent-deep px-[4.5vw] py-24 text-paper max-[800px]:px-5 max-[800px]:py-16">
+    <section id="contact" className="relative overflow-hidden bg-gradient-to-br from-coal via-ink-deep to-accent-deep px-[4.5vw] py-24 text-paper max-[800px]:px-5 max-[800px]:py-16">
       <span className="pointer-events-none absolute -right-6 -top-6 select-none font-display text-[15rem] italic leading-none text-paper/[.05] max-[800px]:text-[8rem]" aria-hidden="true">
         SQ
       </span>
       <div className="relative mx-auto flex max-w-[1500px] flex-wrap items-end justify-between gap-10" data-reveal="up">
         <div className="max-w-[720px]">
           <p className="mb-5 flex items-center gap-4 text-[.72rem] font-bold uppercase tracking-[.22em] text-accent-soft">
-            <span className="h-[2px] w-10 bg-accent-soft" aria-hidden="true" />
             {copy.eyebrow}
           </p>
-          <h2 className="mb-5 font-display text-[clamp(2.6rem,5vw,5rem)] font-normal leading-[1.02]">
+          <h2 className="mb-5 font-display text-[clamp(2rem,3.4vw,3.3rem)] font-normal leading-[1.02]">
             {copy.titleFirst}
             <span className="block italic text-accent-soft">{copy.titleSecond}</span>
           </h2>

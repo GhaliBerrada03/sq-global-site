@@ -16,20 +16,25 @@ type ReachCopy = {
     whatsapp: string;
     menuTitle: string;
     menuReach: string;
+    /** Expertises dropdown: heading, short pitch and the "see all" link. */
+    megaTitle: string;
+    megaText: string;
+    allExpertise: string;
   };
   hero: {
     eyebrow: string;
-    titleFirst: string;
-    titleSecond: string;
+    /** Three stacked lines, each set in its own type style. */
+    titleLines: [string, string, string];
+    side: string;
     description: string;
     quote: string;
     reassurance: string;
     watch: string;
     callLabel: string;
     proofs: [string, string][];
-    badge: string;
     stats: string;
-    timelapse: { label: string; steps: string[]; done: string; replay: string; alt: string };
+    figures: [string, string][];
+    image: { caption: string; alt: string };
   };
   projectTypes: ProjectType[];
   page: {
@@ -99,11 +104,14 @@ export const REACH: Record<Locale, ReachCopy> = {
       whatsapp: "WhatsApp",
       menuTitle: "Menu",
       menuReach: "Une question sur votre projet ?",
+      megaTitle: "Une seule équipe, tous les corps de métier",
+      megaText: "Du terrassement aux finitions, chaque étape est gérée par nos équipes. Un seul devis, un seul interlocuteur.",
+      allExpertise: "Toutes nos expertises",
     },
     hero: {
       eyebrow: "Construction & aménagement · Marrakech",
-      titleFirst: "Votre villa,",
-      titleSecond: "de l’idée à la clé remise.",
+      titleLines: ["Votre villa,", "de l’idée", "à la clé remise."],
+      side: "Plan 3D, gros œuvre, piscine et finitions. Une seule équipe.",
       description: "Une seule équipe s’occupe de tout : plan 3D, construction, piscine et finitions. Un devis clair poste par poste et un suivi régulier : vous savez toujours où en est votre projet.",
       quote: "Recevoir mon devis",
       reassurance: "Sans engagement",
@@ -114,14 +122,14 @@ export const REACH: Record<Locale, ReachCopy> = {
         ["Devis poste par poste", "Un budget clair dès le départ."],
         ["Un seul interlocuteur", "Tous les corps de métier, une équipe."],
       ],
-      badge: "Conception · Construction · Marrakech · ",
       stats: "projets en images",
-      timelapse: {
-        label: "Chantier réel · Villa à Marrakech",
-        steps: ["Fondations", "Élévation des murs", "Coffrage & dalle", "Structure", "Villa livrée"],
-        done: "De la dalle à la villa livrée",
-        replay: "Revoir",
-        alt: "Construction d’une villa à Marrakech par SQ Global Équipement",
+      figures: [
+        ["3D", "Plan avant travaux"],
+        ["1", "Interlocuteur unique"],
+      ],
+      image: {
+        caption: "Villa livrée · Marrakech",
+        alt: "Villa avec piscine construite à Marrakech par SQ Global Équipement",
       },
     },
     projectTypes: [
@@ -208,11 +216,14 @@ export const REACH: Record<Locale, ReachCopy> = {
       whatsapp: "WhatsApp",
       menuTitle: "Menu",
       menuReach: "A question about your project?",
+      megaTitle: "One team, every trade",
+      megaText: "From earthworks to finishes, every stage is handled by our own crews. One quote, one point of contact.",
+      allExpertise: "All our services",
     },
     hero: {
       eyebrow: "Construction & design · Marrakech",
-      titleFirst: "Your villa,",
-      titleSecond: "from idea to keys in hand.",
+      titleLines: ["Your villa,", "from idea", "to keys in hand."],
+      side: "3D plan, structure, pool and finishes. One single team.",
       description: "One team handles everything: 3D plan, construction, pool and finishes. A clear, itemised quote and regular updates, so you always know where your project stands.",
       quote: "Get my quote",
       reassurance: "No commitment",
@@ -223,14 +234,14 @@ export const REACH: Record<Locale, ReachCopy> = {
         ["Itemised quote", "A clear budget from day one."],
         ["One point of contact", "Every trade, one team."],
       ],
-      badge: "Design · Construction · Marrakech · ",
       stats: "projects in pictures",
-      timelapse: {
-        label: "Real build · Villa in Marrakech",
-        steps: ["Foundations", "Walls going up", "Formwork & slab", "Structure", "Villa delivered"],
-        done: "From slab to finished villa",
-        replay: "Replay",
-        alt: "A villa in Marrakech being built by SQ Global Équipement",
+      figures: [
+        ["3D", "Plan before work starts"],
+        ["1", "Point of contact"],
+      ],
+      image: {
+        caption: "Delivered villa · Marrakech",
+        alt: "Villa with a pool built in Marrakech by SQ Global Équipement",
       },
     },
     projectTypes: [

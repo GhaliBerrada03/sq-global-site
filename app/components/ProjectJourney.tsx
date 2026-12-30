@@ -110,7 +110,7 @@ export default function ProjectJourney() {
     <>
       <article
         ref={sectionRef}
-        className="relative mt-20 overflow-hidden border-t-4 border-accent bg-ink px-5 py-10 text-white dark:bg-[#101f33] sm:px-9 sm:py-12 lg:px-12"
+        className="relative mt-20 overflow-hidden border-t-4 border-accent bg-coal px-5 py-10 text-white dark:bg-[#141414] sm:px-9 sm:py-12 lg:px-12"
         data-reveal="up"
       >
         {/* Ghost step numeral, architectural backdrop */}
@@ -124,7 +124,6 @@ export default function ProjectJourney() {
         <div className="relative grid gap-8 md:grid-cols-[.8fr_1.2fr] md:items-end lg:gap-12">
           <div className="flex flex-col justify-center py-2" data-reveal="up">
             <p className="mb-5 flex items-center gap-4 text-[.72rem] font-bold uppercase tracking-[.22em] text-accent-soft">
-              <span className="h-[2px] w-12 bg-accent-soft" data-reveal="rule" data-reveal-delay="150" />
               {copy.eyebrow}
             </p>
             <h3 className="mb-5 max-w-[560px] font-display text-[clamp(2.2rem,4vw,3.9rem)] font-normal italic leading-[1.05]">
@@ -187,7 +186,7 @@ export default function ProjectJourney() {
                 );
               })}
               <span className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-ink-deep/75 via-transparent to-ink-deep/25" />
-              <span className="absolute left-5 top-5 z-30 inline-flex items-center gap-2.5 bg-ink-deep/90 px-3.5 py-2 text-[.62rem] font-bold uppercase tracking-[.16em] text-white sm:left-7 sm:top-7">
+              <span className="absolute left-5 top-5 z-30 inline-flex items-center gap-2.5 bg-ink-deep/90 px-3.5 py-2 text-[.68rem] font-bold uppercase tracking-[.16em] text-white sm:left-7 sm:top-7">
                 <span className="h-1.5 w-1.5 bg-accent-soft" />
                 {copy.stepLabel} {String(activeIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
               </span>
@@ -210,7 +209,7 @@ export default function ProjectJourney() {
             </div>
 
             {/* Ivory step panel */}
-            <div className="relative flex flex-col justify-between bg-paper text-ink dark:bg-[#16233a] dark:text-paper">
+            <div className="relative flex flex-col justify-between bg-paper text-ink dark:bg-[#1b1b1b] dark:text-paper">
               <div key={activeIndex} className="journey-panel-in p-6 sm:p-9 lg:p-10">
                 <div className="mb-6 flex items-baseline gap-3">
                   <span className={`font-display text-[3.4rem] italic leading-none ${isFinal ? "text-accent dark:text-accent-soft" : "text-ink dark:text-paper"}`}>
@@ -219,7 +218,6 @@ export default function ProjectJourney() {
                   <span className="font-display text-lg italic text-muted dark:text-paper/50">
                     / {String(photos.length).padStart(2, "0")}
                   </span>
-                  <span className="ml-auto h-[2px] w-10 bg-accent" aria-hidden="true" />
                 </div>
                 <p className="mb-3 text-[.66rem] font-bold uppercase tracking-[.22em] text-accent dark:text-accent-soft">
                   {copy.stepLabel} {String(activeIndex + 1).padStart(2, "0")}
@@ -274,7 +272,7 @@ export default function ProjectJourney() {
                   aria-pressed={isPaused}
                   onClick={() => setIsPaused((paused) => !paused)}
                 >
-                  <span className={`h-1.5 w-1.5 ${isPaused ? "bg-ink/35 dark:bg-white/40" : "bg-accent dark:bg-accent-soft"}`} />
+                  <span className={`h-1.5 w-1.5 ${isPaused ? "bg-coal/35 dark:bg-white/40" : "bg-accent dark:bg-accent-soft"}`} />
                   {isPaused ? copy.resumeAuto : copy.pauseAuto}
                 </button>
               </div>
@@ -328,7 +326,7 @@ export default function ProjectJourney() {
                     <span className={`mt-2 block font-display text-[.95rem] italic leading-none ${isActive ? "text-paper" : isDone ? "text-accent-soft" : "text-white/45"}`}>
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className={`mt-1 block text-[.6rem] font-bold uppercase leading-[1.45] tracking-[.08em] ${isActive ? "text-paper" : "text-white/55 group-hover:text-white/85"}`}>
+                    <span className={`mt-1 block text-[.68rem] font-bold uppercase leading-[1.45] tracking-[.08em] ${isActive ? "text-paper" : "text-white/55 group-hover:text-white/85"}`}>
                       {title[locale]}
                     </span>
                   </button>

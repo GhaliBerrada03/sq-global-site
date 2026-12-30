@@ -2,6 +2,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Hero layout: the arch sits beside the copy only on wide, landscape-ish screens;
+   phones and portrait tablets get the stacked version. */
+@custom-variant split (@media (min-width: 1024px) and (min-aspect-ratio: 6/5));
+@custom-variant stack (@media not all and (min-width: 1024px) and (min-aspect-ratio: 6/5));
+
 /*
   SQ Global Équipement — brand palette sampled from public/images/logo-transparent.png
   Navy  #162743 : dominant pixel cluster of "GLOBAL ÉQUIPEMENT" / rules / tagline
@@ -9,17 +14,21 @@
   Ivory / sand / line: warm stone neutrals derived to sit under those two brand colors.
 */
 @theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", Times, serif;
   --color-ink: #162743;
-  --color-ink-deep: #0d1a2e;
+  --color-ink-deep: #0a0a0a; /* near-black: every dark background */
+  --color-coal: #161616; /* dark surfaces (cards, panels) */
   --color-paper: #f7f2e9;
   --color-sand: #ece2d2;
   --color-line: #d9cbb6;
   --color-accent: #651c24;
   --color-accent-deep: #4a1219;
-  --color-accent-soft: #d9a7ad;
+  /* Champagne: the light accent that sits on black (italic highlights, eyebrows, icons). */
+  --color-accent-soft: #d4b787;
+  /* Lifted charcoal used to alternate sections on the black theme. */
+  --color-night: #121212;
   --color-muted: #625d55;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: Georgia, "Times New Roman", Times, serif;
   --animate-marquee: marquee 36s linear infinite;
 
   @keyframes marquee {
@@ -43,7 +52,7 @@ html {
 }
 
 .dark :focus-visible {
-  outline-color: #d9a7ad;
+  outline-color: #d4b787;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,28 +119,35 @@ html.reveal-enabled [data-reveal="flip"]:not(.is-revealed) {
    is visible fast (good LCP). Only when motion is allowed (.reveal-enabled).
    `backwards` fill: once finished, the animation lets go of `transform`, so GSAP
    can take over the same elements for pointer, idle and scroll motion. */
-@keyframes hero-line-in { from { transform: translateY(115%) rotateX(-40deg); } to { transform: none; } }
 @keyframes hero-fade-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-@keyframes hero-slab-in { from { clip-path: polygon(22% 100%, 100% 100%, 78% 100%, 0% 100%); } to { clip-path: polygon(22% 0%, 100% 0%, 78% 100%, 0% 100%); } }
-/* No opacity in this one: the card holds the LCP image, which must count as painted immediately. */
-@keyframes hero-villa-in { from { transform: perspective(1400px) translateY(90px) scale(.9) rotateY(-14deg); } to { transform: none; } }
-@keyframes hero-badge-in { from { opacity: 0; transform: scale(0) rotate(-120deg); } to { opacity: 1; transform: none; } }
-html.reveal-enabled [data-hero-line] { animation: hero-line-in 1s cubic-bezier(.16,1,.3,1) backwards; transform-origin: bottom; }
-html.reveal-enabled [data-hero-line]:nth-child(1) { animation-delay: 60ms; }
-html.reveal-enabled .hero-line-2 [data-hero-line] { animation-delay: 160ms; }
-html.reveal-enabled [data-hero-fade] { animation: hero-fade-in .9s cubic-bezier(.16,1,.3,1) backwards; animation-delay: calc(260ms + var(--i, 0) * 70ms); }
-html.reveal-enabled [data-slab] { animation: hero-slab-in 1.2s cubic-bezier(.87,0,.13,1) 80ms backwards; }
-html.reveal-enabled [data-villa-float] { animation: hero-villa-in 1.5s cubic-bezier(.16,1,.3,1) 380ms backwards; }
-html.reveal-enabled [data-badge] { animation: hero-badge-in .9s cubic-bezier(.34,1.56,.64,1) 900ms backwards; }
+@keyframes hero-line-in { from { transform: translateY(105%); } to { transform: none; } }
+/* No opacity on the photo: it is the LCP image and must count as painted immediately. */
+@keyframes hero-photo-in { from { transform: scale(1.14); } to { transform: none; } }
+html.reveal-enabled [data-hero-media] img { animation: hero-photo-in 2.2s cubic-bezier(.16,1,.3,1) backwards; }
+html.reveal-enabled [data-hero-line] { animation: hero-line-in 1.1s cubic-bezier(.16,1,.3,1) backwards; animation-delay: calc(150ms + var(--i, 0) * 120ms); }
+html.reveal-enabled [data-hero-fade] { animation: hero-fade-in .9s cubic-bezier(.16,1,.3,1) backwards; animation-delay: calc(450ms + var(--i, 0) * 80ms); }
+
+/* The hero villa dissolves into the night on every side, like a product shot. */
+.hero-media {
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 38%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 62%, transparent 100%);
+  mask-composite: intersect;
+}
+@media not all and (min-width: 1024px) and (min-aspect-ratio: 6/5) {
+  .hero-media {
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 55%, transparent 100%);
+  }
+}
 
 /* ---- Build story ---- */
 .blueprint {
   background-image:
-    linear-gradient(rgba(217,167,173,.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(217,167,173,.07) 1px, transparent 1px),
+    linear-gradient(rgba(212,183,135,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,183,135,.07) 1px, transparent 1px),
     linear-gradient(rgba(247,242,233,.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(247,242,233,.035) 1px, transparent 1px),
-    radial-gradient(ellipse at 35% 55%, #18304f 0%, #0d1a2e 70%);
+    radial-gradient(ellipse at 35% 55%, #1c1c1c 0%, #0a0a0a 70%);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, 100% 100%;
 }
 @keyframes stage-text-in {

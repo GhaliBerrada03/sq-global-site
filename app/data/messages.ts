@@ -5,7 +5,7 @@ export const MESSAGES = {
       mainLabel: "Navigation principale",
       openMenu: "Ouvrir le menu",
       closeMenu: "Fermer le menu",
-      logoLabel: "SQ Global Équipement - Accueil",
+      logoLabel: "SQ Global Équipement, accueil",
     },
     hero: {
       tagline: "L’excellence technique qui transforme vos ambitions en réalité",
@@ -15,6 +15,7 @@ export const MESSAGES = {
       eyebrow: "SQ Global en mouvement",
       titleFirst: "Un savoir-faire",
       titleSecond: "visible sur chaque chantier.",
+      description: "Des images tournées sur nos chantiers à Marrakech : maçonnerie, structure, finitions. Pas de mise en scène, simplement notre façon de travailler.",
       unmute: "Activer le son",
       mute: "Couper le son",
     },
@@ -47,6 +48,7 @@ export const MESSAGES = {
       },
       filtersLabel: "Filtrer les projets",
       viewProject: "Voir le projet",
+      seeAll: "Voir tous les projets",
       types: {
         realizations: "Réalisations",
         works: "Chantiers",
@@ -91,7 +93,7 @@ export const MESSAGES = {
     },
     footer: {
       backToTop: "Retour en haut ↑",
-      homeLabel: "SQ Global Équipement - Accueil",
+      homeLabel: "SQ Global Équipement, accueil",
     },
     theme: {
       switchToLight: "Activer le thème clair",
@@ -126,7 +128,7 @@ export const MESSAGES = {
       mainLabel: "Main navigation",
       openMenu: "Open menu",
       closeMenu: "Close menu",
-      logoLabel: "SQ Global Équipement - Home",
+      logoLabel: "SQ Global Équipement, home",
     },
     hero: {
       tagline: "Technical excellence that turns your ambitions into reality",
@@ -136,6 +138,7 @@ export const MESSAGES = {
       eyebrow: "SQ Global in motion",
       titleFirst: "Craftsmanship",
       titleSecond: "you can see on every site.",
+      description: "Footage shot on our sites in Marrakech: masonry, structure, finishes. Nothing staged, just the way we work.",
       unmute: "Turn sound on",
       mute: "Turn sound off",
     },
@@ -168,6 +171,7 @@ export const MESSAGES = {
       },
       filtersLabel: "Filter projects",
       viewProject: "View project",
+      seeAll: "See all projects",
       types: {
         realizations: "Completed",
         works: "On site",
@@ -212,7 +216,7 @@ export const MESSAGES = {
     },
     footer: {
       backToTop: "Back to top ↑",
-      homeLabel: "SQ Global Équipement - Home",
+      homeLabel: "SQ Global Équipement, home",
     },
     theme: {
       switchToLight: "Switch to light mode",

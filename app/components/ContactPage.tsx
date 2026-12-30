@@ -11,7 +11,7 @@ import { useLanguage } from "./LanguageProvider";
 const ICON = "fill-none stroke-current [stroke-width:1.8]";
 const PEOPLE = ["Ismail Seqqaoui", "Soufiane Berrada"];
 const FIELD =
-  "w-full border border-line bg-white/70 px-4 py-3.5 text-[.95rem] text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent focus:bg-white dark:border-white/15 dark:bg-white/[.04] dark:text-paper dark:placeholder:text-paper/35 dark:focus:border-accent-soft";
+  "w-full border border-line bg-white/70 px-4 py-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent focus:bg-white dark:border-white/15 dark:bg-white/[.04] dark:text-paper dark:placeholder:text-paper/35 dark:focus:border-accent-soft";
 const LABEL = "mb-2 block text-[.68rem] font-bold uppercase tracking-[.18em] text-ink/70 dark:text-paper/65";
 
 /**
@@ -65,7 +65,7 @@ export default function ContactPage() {
 
   const sendEmail = () => {
     if (!valid()) return;
-    window.location.href = mailtoUrl(`${copy.emailSubject} — ${form.name.trim()}`, compose());
+    window.location.href = mailtoUrl(`${copy.emailSubject}, ${form.name.trim()}`, compose());
   };
 
   return (
@@ -76,7 +76,6 @@ export default function ContactPage() {
         <div className="relative mx-auto grid max-w-[1500px] grid-cols-[1fr_1.05fr] gap-16 max-[1023px]:grid-cols-1 max-[1023px]:gap-10">
           <div data-reveal="up">
             <p className="mb-6 flex items-center gap-4 text-[.72rem] font-bold uppercase tracking-[.22em] text-accent-soft">
-              <span className="h-[2px] w-10 bg-accent-soft" aria-hidden="true" />
               {copy.eyebrow}
             </p>
             <h1 className="mb-6 font-display text-[clamp(3rem,6vw,6.2rem)] font-normal leading-[1] tracking-[-.01em]">
@@ -163,7 +162,7 @@ export default function ContactPage() {
       {/* Quote request form + what happens next */}
       <section className="px-[4.5vw] py-24 text-ink dark:text-paper max-[800px]:px-5 max-[800px]:py-16" id="devis">
         <div className="mx-auto grid max-w-[1500px] grid-cols-[1.4fr_.8fr] gap-16 max-[1023px]:grid-cols-1 max-[1023px]:gap-12">
-          <form onSubmit={sendWhatsapp} noValidate data-reveal="up" className="border-t-4 border-accent bg-paper p-10 shadow-[0_30px_80px_rgba(13,26,46,.12)] dark:bg-[#16233a] max-[640px]:p-6">
+          <form onSubmit={sendWhatsapp} noValidate data-reveal="up" className="border-t-4 border-accent bg-paper p-10 shadow-[0_30px_80px_rgba(0,0,0,.12)] dark:bg-[#1b1b1b] max-[640px]:p-6">
             <p className="mb-3 text-[.7rem] font-bold uppercase tracking-[.2em] text-accent dark:text-accent-soft">{copy.formEyebrow}</p>
             <h2 className="mb-2 font-display text-[clamp(1.8rem,3vw,2.6rem)] font-normal leading-tight">{copy.formTitle}</h2>
             <p className="mb-8 text-sm text-muted dark:text-paper/60">{copy.formIntro}</p>

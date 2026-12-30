@@ -53,15 +53,15 @@ export default function QuickActions() {
         }`}
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <a href={telUrl()} className="flex min-h-[60px] flex-col items-center justify-center gap-1 text-[.62rem] font-bold uppercase tracking-[.14em]">
+        <a href={telUrl()} className="flex min-h-[60px] flex-col items-center justify-center gap-1 text-[.68rem] font-bold uppercase tracking-[.14em]">
           <PhoneIcon className={`h-5 w-5 ${ICON}`} />
           {copy.call}
         </a>
-        <a href={message} target="_blank" rel="noreferrer" className="flex min-h-[60px] flex-col items-center justify-center gap-1 bg-[#1f8f4e] text-[.62rem] font-bold uppercase tracking-[.14em] text-white">
+        <a href={message} target="_blank" rel="noreferrer" className="flex min-h-[60px] flex-col items-center justify-center gap-1 bg-[#1f8f4e] text-[.68rem] font-bold uppercase tracking-[.14em] text-white">
           <WhatsAppIcon className={`h-5 w-5 ${ICON}`} />
           {copy.whatsapp}
         </a>
-        <Link href={localize("/contact")} className="flex min-h-[60px] flex-col items-center justify-center gap-1 bg-accent text-[.62rem] font-bold uppercase tracking-[.14em]">
+        <Link href={localize("/contact")} className="flex min-h-[60px] flex-col items-center justify-center gap-1 bg-accent text-[.68rem] font-bold uppercase tracking-[.14em]">
           <ArrowIcon size={20} />
           {copy.quote}
         </Link>
@@ -72,7 +72,7 @@ export default function QuickActions() {
         target="_blank"
         rel="noreferrer"
         aria-label={copy.floating}
-        className={`group fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-full bg-[#1f8f4e] p-4 text-white shadow-[0_18px_40px_rgba(13,26,46,.35)] transition-all duration-500 hover:bg-[#187540] max-[799px]:hidden ${
+        className={`group fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-full bg-[#1f8f4e] p-4 text-white shadow-[0_18px_40px_rgba(0,0,0,.35)] transition-all duration-500 hover:bg-[#187540] max-[799px]:hidden ${
           floatVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
         }`}
       >

@@ -27,8 +27,8 @@ export default function Footer() {
 
   return (
     <footer className="border-t-4 border-accent bg-ink-deep text-paper max-[799px]:pb-[64px]">
-      <div className="mx-auto grid max-w-[1500px] grid-cols-[1.3fr_.7fr_1fr_1fr] gap-10 px-[4.5vw] py-16 max-[1023px]:grid-cols-2 max-[800px]:px-5 max-[560px]:grid-cols-1" data-reveal="up">
-        <div>
+      <div className="mx-auto grid max-w-[1500px] grid-cols-[1.3fr_.7fr_1fr_1fr] gap-10 px-[4.5vw] py-16 max-[1023px]:grid-cols-2 max-[800px]:px-5 max-[560px]:grid-cols-2 max-[560px]:gap-x-6 max-[560px]:gap-y-9" data-reveal="up">
+        <div className="max-[560px]:col-span-2">
           <Link href={localize("/")} aria-label={copy.homeLabel} className="mb-5 inline-block">
             <Image className="h-10 w-auto" src={COMPANY.mark.onDark.src} width={COMPANY.mark.onDark.width} height={COMPANY.mark.onDark.height} sizes="180px" alt={COMPANY.name} />
           </Link>
@@ -47,7 +47,7 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div>
+        <div className="max-[560px]:order-last max-[560px]:col-span-2">
           <p className={HEADING}>{reach.page.channelsTitle}</p>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[.92rem]">
             <li>
@@ -86,7 +86,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4 px-[4.5vw] py-5 text-[.7rem] font-bold uppercase tracking-[.16em] text-paper/45 max-[800px]:px-5">
-          <span>© {new Date().getFullYear()} {COMPANY.name} — {COMPANY.location}</span>
+          <span>© {new Date().getFullYear()} {COMPANY.name} · {COMPANY.location}</span>
           <a className={LINK} href="#top">{copy.backToTop}</a>
         </div>
       </div>

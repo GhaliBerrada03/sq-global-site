@@ -60,14 +60,13 @@ export default function Process() {
   const copy = MESSAGES[locale].process;
 
   return (
-    <section className="px-5 py-28 text-ink dark:text-paper sm:px-8 lg:py-32 max-[800px]:py-20" id="methode">
+    <section className="px-5 py-24 text-ink dark:text-paper sm:px-8 max-[800px]:py-16" id="methode">
       <div className="mx-auto max-w-[1500px]">
-        <div className="mb-20 max-w-[900px] max-[800px]:mb-14" data-reveal="up">
+        <div className="mb-14 max-w-[900px] max-[800px]:mb-10" data-reveal="up">
           <p className="mb-5 flex items-center gap-4 text-[.72rem] font-bold uppercase tracking-[.22em] text-accent dark:text-accent-soft">
-            <span className="h-[2px] w-12 bg-accent dark:bg-accent-soft" aria-hidden="true" data-reveal="rule" data-reveal-delay="150" />
             {copy.eyebrow}
           </p>
-          <h2 className="mb-0 font-display text-[clamp(2.9rem,5.6vw,5.6rem)] font-normal leading-[1.04]">
+          <h2 className="mb-0 font-display text-[clamp(2rem,3.4vw,3.3rem)] font-normal leading-[1.04]">
             {copy.title}
           </h2>
         </div>

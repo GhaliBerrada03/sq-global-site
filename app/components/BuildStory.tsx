@@ -193,11 +193,10 @@ export default function BuildStory() {
             <p className="absolute inset-0 grid place-items-center text-[.7rem] font-bold uppercase tracking-[.2em] text-paper/45">{copy.loading}</p>
           )}
           <div className="pointer-events-none absolute left-[4.5vw] top-[clamp(96px,14vh,140px)] max-w-[560px] max-[1023px]:left-5 max-[1023px]:top-[84px]">
-            <p className="mb-4 flex items-center gap-4 text-[.7rem] font-bold uppercase tracking-[.22em] text-accent-soft max-[600px]:mb-2 max-[600px]:text-[.6rem]">
-              <span className="h-[2px] w-10 bg-accent-soft" aria-hidden="true" />
+            <p className="mb-4 flex items-center gap-4 text-[.7rem] font-bold uppercase tracking-[.22em] text-accent-soft max-[600px]:mb-2 max-[600px]:text-[.68rem]">
               {copy.eyebrow}
             </p>
-            <h2 className="m-0 font-display text-[clamp(2.2rem,4.2vw,4.4rem)] font-normal leading-[1.02] max-[600px]:text-[1.9rem]">
+            <h2 className="m-0 font-display text-[clamp(2rem,3.4vw,3.3rem)] font-normal leading-[1.02] max-[600px]:text-[1.9rem]">
               {copy.titleFirst}
               <span className="block italic text-accent-soft">{copy.titleSecond}</span>
             </h2>
@@ -222,7 +221,7 @@ export default function BuildStory() {
               <div
                 key={item.image.src}
                 ref={(el) => { cardsRef.current[index] = el; }}
-                className="absolute inset-0 overflow-hidden border border-white/15 bg-ink shadow-[0_30px_70px_rgba(0,0,0,.45)] [backface-visibility:hidden]"
+                className="absolute inset-0 overflow-hidden border border-white/15 bg-coal shadow-[0_30px_70px_rgba(0,0,0,.45)] [backface-visibility:hidden]"
                 style={index === 0 ? undefined : { opacity: 0, visibility: "hidden" }}
                 aria-hidden={index !== active}
               >
@@ -233,7 +232,7 @@ export default function BuildStory() {
                   sizes="(min-width: 1024px) 340px, 150px"
                   className="object-cover"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-deep/85 to-transparent px-4 pb-3 pt-10 text-[.6rem] font-bold uppercase tracking-[.18em] text-paper/80 max-[1023px]:hidden">
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-deep/85 to-transparent px-4 pb-3 pt-10 text-[.68rem] font-bold uppercase tracking-[.18em] text-paper/80 max-[1023px]:hidden">
                   {copy.realPhoto}
                 </span>
               </div>
@@ -266,7 +265,7 @@ export default function BuildStory() {
                 aria-label={`${copy.stage} ${index + 1}: ${item.title[locale]}`}
                 aria-current={index === active ? "step" : undefined}
               >
-                <span className="pointer-events-none whitespace-nowrap text-[.62rem] font-bold uppercase tracking-[.14em] text-paper/0 transition-colors group-hover:text-paper/70">
+                <span className="pointer-events-none whitespace-nowrap text-[.68rem] font-bold uppercase tracking-[.14em] text-paper/0 transition-colors group-hover:text-paper/70">
                   {item.title[locale]}
                 </span>
                 <span className={`relative z-10 block h-3 w-3 border-2 transition-colors ${index <= active ? "border-accent-soft bg-accent-soft" : "border-white/35 bg-ink-deep"}`} />

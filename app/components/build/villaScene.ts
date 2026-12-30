@@ -56,7 +56,7 @@ export function createVillaScene(canvas: HTMLCanvasElement): VillaScene {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0f1f37, 42, 80);
+  scene.fog = new THREE.Fog(0x0a0a0a, 42, 80);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
   const target = new THREE.Vector3(0, 2.4, 1.5);
@@ -102,7 +102,7 @@ export function createVillaScene(canvas: HTMLCanvasElement): VillaScene {
   };
   const edgeMaterial = new THREE.LineBasicMaterial({ color: COLORS.navy, transparent: true, opacity: 0.32 });
   // Blueprint ghost of the finished villa, visible on the bare plot and fading as the real thing rises.
-  const ghostMaterial = new THREE.LineBasicMaterial({ color: 0xd9a7ad, transparent: true, opacity: 0.6, depthWrite: false, fog: false });
+  const ghostMaterial = new THREE.LineBasicMaterial({ color: 0xd4b787, transparent: true, opacity: 0.6, depthWrite: false, fog: false });
   const ghostSources: THREE.Mesh[] = [];
   const concreteColor = new THREE.Color(COLORS.concrete);
   const plasterColor = new THREE.Color(COLORS.plaster);

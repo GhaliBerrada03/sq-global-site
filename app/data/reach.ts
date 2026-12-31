@@ -145,7 +145,7 @@ export const REACH: Record<Locale, ReachCopy> = {
       scene: {
         label: "Maquette 3D d’une villa contemporaine qui se construit étape par étape : plan 3D, terrassement, fondations, gros œuvre, installations techniques, aménagement intérieur et cuisine, piscine, jardins puis mobilier",
         rotate: "Glissez pour tourner autour de la villa",
-        controls: { left: "Tourner à gauche", right: "Tourner à droite", zoomIn: "Zoomer", zoomOut: "Dézoomer", reset: "Vue initiale" },
+        controls: { left: "Tourner à gauche", right: "Tourner à droite", zoomIn: "Zoomer", zoomOut: "Dézoomer", reset: "Revoir la construction" },
         plan: "Plan 3D & implantation",
         earthworks: "Terrassement & sous-sol",
         foundations: "Fondations",
@@ -269,7 +269,7 @@ export const REACH: Record<Locale, ReachCopy> = {
       scene: {
         label: "3D model of a contemporary villa assembling step by step: 3D plan, earthworks, foundations, structure, technical installations, interior fit-out and kitchen, pool, gardens and furniture",
         rotate: "Drag to walk around the villa",
-        controls: { left: "Turn left", right: "Turn right", zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view" },
+        controls: { left: "Turn left", right: "Turn right", zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Replay the build" },
         plan: "3D plan & site layout",
         earthworks: "Earthworks & basement",
         foundations: "Foundations",

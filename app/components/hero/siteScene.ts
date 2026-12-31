@@ -14,7 +14,8 @@ import * as THREE from "three";
  * glazed ground floor you can see into, a cantilevered wood-clad bedroom wing
  * and a roof terrace. When the shell is done the crane comes down and every
  * room is furnished. Primitives only (no models, no textures) so it stays
- * light. Visitors can drag to turn it.
+ * light. It builds once and stays on the finished villa (a button replays it);
+ * visitors can drag to turn it.
  */
 
 export type SiteStage =
@@ -41,6 +42,8 @@ export type SiteScene = {
   zoomBy: (factor: number) => void;
   /** Back to the default view. */
   resetView: () => void;
+  /** Build the villa again from the bare plot. */
+  replay: () => void;
   /** End of a drag: the model keeps a little momentum. */
   release: () => void;
   start: () => void;
@@ -77,9 +80,6 @@ const FURNISH_START = GARDEN_START + 1;
 const BUILD_END = FURNISH_START + 1.3;
 
 const BUILD_SECONDS = 16;
-const HOLD_SECONDS = 4.5;
-const REWIND_SECONDS = 1.3;
-const CYCLE = BUILD_SECONDS + HOLD_SECONDS + REWIND_SECONDS;
 
 const PALETTE = {
   light: {
@@ -121,6 +121,7 @@ export function createSiteScene(
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
   const target = new THREE.Vector3(1.3, 2.7, 0);
   const look = new THREE.Vector3();
+  const screenRight = new THREE.Vector3();
 
   const hemi = new THREE.HemisphereLight(0xf4f1ea, 0x7a6a55, 1);
   scene.add(hemi);
@@ -743,6 +744,8 @@ export function createSiteScene(
   let zoom = 1;
   let zoomTarget = 1;
   let resetting = false;
+  /** Extra framing once the villa is finished: the camera eases in so the house holds its own next to the headline. */
+  let showcase = 0;
   let width = 1;
   let height = 1;
   let raf = 0;
@@ -755,10 +758,8 @@ export function createSiteScene(
 
   function progressAt(t: number) {
     if (options.still) return BUILD_END;
-    const c = t % CYCLE;
-    if (c < BUILD_SECONDS) return BUILD_END * (c / BUILD_SECONDS);
-    if (c < BUILD_SECONDS + HOLD_SECONDS) return BUILD_END;
-    return BUILD_END * (1 - smooth(0, 1, (c - BUILD_SECONDS - HOLD_SECONDS) / REWIND_SECONDS));
+    // Builds once, then stays on the finished villa (the replay button starts it again).
+    return BUILD_END * Math.min(1, t / BUILD_SECONDS);
   }
 
   function stageAt(p: number): SiteStage {
@@ -839,10 +840,13 @@ export function createSiteScene(
     const aspect = width / height;
     // Wide hero canvas: room for crane and plinth. Square phone canvas: closer, so the house reads.
     const base = aspect < 1.2 ? 29.5 : Math.max(29.5, 7.7 / (Math.tan((15 * Math.PI) / 180) * aspect));
-    const radius = base / zoom;
+    const radius = base / (zoom * (1 + (aspect >= 0.85 ? 0.22 : 0.06) * showcase));
     const angle = 0.62 + yaw + (options.still ? 0 : Math.sin(t * 0.07) * 0.3) + pointer.x * 0.14;
     // On the phone canvas (which starts under the floating navbar) aim higher so the crane clears it.
-    look.copy(target).setY(target.y + (aspect < 1.2 ? 1.0 : 0));
+    // Finished: the crane is gone, so the frame can sit lower and centre on the house.
+    look.copy(target).setY(target.y + (aspect < 1.2 ? 1.0 : 0) - 0.35 * showcase);
+    // …and slide a touch to the right on screen, away from the headline (wide layout only).
+    if (aspect >= 0.85) look.addScaledVector(screenRight.set(Math.cos(angle), 0, -Math.sin(angle)), -0.9 * showcase);
     const elevation = Math.min(1.25, Math.max(0.05, 0.34 + tilt));
     const flat = radius / Math.sqrt(1 + elevation * elevation);
     camera.position.set(
@@ -856,6 +860,8 @@ export function createSiteScene(
   function render() {
     if (!compiled) return;
     const p = progressAt(elapsed);
+    const wanted = p >= BUILD_END ? 1 : 0;
+    showcase = options.still ? wanted : showcase + (wanted - showcase) * 0.035;
     const floorsDone = apply(p);
     animateMachines(elapsed, p, floorsDone);
     placeCamera(elapsed);
@@ -932,6 +938,12 @@ export function createSiteScene(
     zoomBy(factor) {
       zoomTarget = Math.min(1.8, Math.max(0.75, zoomTarget * factor));
       if (options.still) zoom = zoomTarget;
+      requestFrame();
+    },
+    replay() {
+      if (options.still) return;
+      elapsed = 0;
+      lastReport = "";
       requestFrame();
     },
     resetView() {

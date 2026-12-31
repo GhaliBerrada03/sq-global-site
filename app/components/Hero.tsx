@@ -20,6 +20,22 @@ const LINE_STYLES = [
 
 const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
+/**
+ * The 3D view lives in a rectangle; without this, the grid, plinth or a palm that
+ * crosses its edge stops on a hard straight line and looks cut. Fading every edge
+ * lets the scene melt into the page instead.
+ */
+const SCENE_FADE_MASK = [
+  "linear-gradient(to right, transparent 0%, #000 14%, #000 94%, transparent 100%)",
+  "linear-gradient(to bottom, transparent 0%, #000 7%, #000 88%, transparent 100%)",
+].join(", ");
+const SCENE_FADE: React.CSSProperties = {
+  maskImage: SCENE_FADE_MASK,
+  maskComposite: "intersect",
+  WebkitMaskImage: SCENE_FADE_MASK,
+  WebkitMaskComposite: "source-in",
+};
+
 export default function Hero() {
   const { locale, localize } = useLanguage();
   const copy = REACH[locale].hero;
@@ -147,6 +163,7 @@ export default function Hero() {
             ref={canvasRef}
             role="img"
             aria-label={copy.scene.label}
+            style={SCENE_FADE}
             className={`absolute inset-0 h-full w-full cursor-grab touch-pan-y select-none transition-opacity duration-[1200ms] active:cursor-grabbing ${ready ? "opacity-100" : "opacity-0"}`}
           />
           {/* View controls: turn, zoom, reset. */}
@@ -156,7 +173,7 @@ export default function Hero() {
               ["right", () => sceneRef.current?.nudge(-Math.PI / 4), "m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"],
               ["zoomIn", () => sceneRef.current?.zoomBy(1.2), "M12 5v14M5 12h14"],
               ["zoomOut", () => sceneRef.current?.zoomBy(1 / 1.2), "M5 12h14"],
-              ["reset", () => sceneRef.current?.resetView(), "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"],
+              ["reset", () => { sceneRef.current?.resetView(); sceneRef.current?.replay(); }, "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"],
             ] as const).map(([key, action, path]) => (
               <button
                 key={key}

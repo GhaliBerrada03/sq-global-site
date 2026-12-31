@@ -10,6 +10,7 @@ import { REACH } from "../data/reach";
 import { PROJECTS } from "../data/site";
 import { useLanguage } from "./LanguageProvider";
 import type { SiteProgress, SiteScene } from "./hero/siteScene";
+import { plotSketch, type PlotSketch } from "./hero/sketch";
 
 /** Each headline line gets its own voice: italic serif, upright serif, light sans. */
 const LINE_STYLES = [
@@ -36,6 +37,12 @@ const SCENE_FADE: React.CSSProperties = {
   WebkitMaskComposite: "source-in",
 };
 
+/**
+ * Start downloading three.js and the scene as soon as this client module runs,
+ * in parallel with hydration, instead of waiting for the hero's effect.
+ */
+const sceneModule = typeof window === "undefined" ? null : import("./hero/siteScene");
+
 export default function Hero() {
   const { locale, localize } = useLanguage();
   const copy = REACH[locale].hero;
@@ -48,6 +55,20 @@ export default function Hero() {
   const [caption, setCaption] = useState(copy.scene.plan);
   const [turned, setTurned] = useState(false);
   const [ready, setReady] = useState(false);
+  const [sketch, setSketch] = useState<(PlotSketch & { w: number; h: number }) | null>(null);
+
+  // Line drawing of the plot, projected with the 3D camera so the canvas fades in exactly on top of it.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const measure = () => {
+      const { width, height } = canvas.getBoundingClientRect();
+      if (width > 0 && height > 0) setSketch({ ...plotSketch(width, height), w: width, h: height });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
   // The scene is created once; captions must follow a language switch.
   const sceneCopy = useRef(copy.scene);
   sceneCopy.current = copy.scene;
@@ -101,17 +122,17 @@ export default function Hero() {
       scene?.release();
     };
 
-    import("./hero/siteScene").then(({ createSiteScene }) => {
+    (sceneModule ?? import("./hero/siteScene")).then(({ createSiteScene }) => {
       if (disposed) return;
       scene = sceneRef.current = createSiteScene(canvas, {
         dark: root.classList.contains("dark"),
         still,
+        onReady: () => setReady(true),
         onProgress: (progress) => {
           setCaption(describe(progress));
           if (barRef.current) barRef.current.style.transform = `scaleX(${progress.ratio})`;
         },
       });
-      setReady(true);
       io.observe(canvas);
       themeWatch.observe(root, { attributes: true, attributeFilter: ["class"] });
       window.addEventListener("resize", onResize);
@@ -158,13 +179,27 @@ export default function Hero() {
     <>
       <section ref={sectionRef} id="top" className="relative isolate overflow-hidden bg-paper text-ink transition-colors duration-500 dark:bg-[#050505] dark:text-paper split:h-[100svh] split:min-h-[640px]">
         {/* The 3D building site, floating unframed beside the type. */}
-        <div data-hero-media className="-z-10 split:absolute split:inset-y-0 split:right-0 split:w-[60vw] stack:relative stack:mx-auto stack:aspect-square stack:max-h-[46svh] stack:w-full">
+        <div data-hero-media className="-z-10 split:absolute split:inset-y-0 split:right-0 split:w-[60vw] stack:relative stack:mx-auto stack:mb-[76px] stack:aspect-square stack:max-h-[46svh] stack:w-full">
+          {/* While three.js loads: the empty plot, drawn from the 3D camera's first viewpoint. */}
+          {sketch && (
+            <svg
+              viewBox={`0 0 ${sketch.w} ${sketch.h}`}
+              style={SCENE_FADE}
+              className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-[900ms] ease-out ${ready ? "opacity-0" : "opacity-100"}`}
+              aria-hidden="true"
+            >
+              <path d={sketch.sides} className="fill-[#d6c8b0] dark:fill-[#101010]" />
+              <path d={sketch.top} className="fill-[#e7ddcc] dark:fill-[#171717]" />
+              <path d={sketch.grid} fill="none" strokeWidth="1" className="stroke-[#9c8a6c]/35 dark:stroke-[#d4b787]/15" />
+              <path d={sketch.plan} fill="none" strokeWidth="1.5" strokeDasharray="6 5" className="stroke-[#651c24]/70 dark:stroke-[#d4b787]/70" />
+            </svg>
+          )}
           <canvas
             ref={canvasRef}
             role="img"
             aria-label={copy.scene.label}
             style={SCENE_FADE}
-            className={`absolute inset-0 h-full w-full cursor-grab touch-pan-y select-none transition-opacity duration-[1200ms] active:cursor-grabbing ${ready ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 h-full w-full cursor-grab touch-pan-y select-none transition-opacity duration-700 ease-out active:cursor-grabbing ${ready ? "opacity-100" : "opacity-0"}`}
           />
           {/* View controls: turn, zoom, reset. */}
           <div className={`absolute right-[3%] top-1/2 flex -translate-y-1/2 flex-col gap-2 transition-opacity duration-700 stack:right-1 ${ready ? "opacity-100" : "pointer-events-none opacity-0"}`}>
@@ -188,7 +223,7 @@ export default function Hero() {
             ))}
           </div>
           {/* Live caption: what is being built right now, with the build's progress. */}
-          <div className="pointer-events-none absolute bottom-[7%] left-[42%] flex min-w-[240px] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl bg-paper/75 px-4 py-2.5 backdrop-blur-md dark:bg-[#050505]/70 split:bottom-[3.5%] stack:bottom-[0%]" aria-hidden="true">
+          <div className="pointer-events-none absolute bottom-[7%] left-[42%] flex min-w-[240px] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl bg-paper/75 px-4 py-2.5 backdrop-blur-md dark:bg-[#050505]/70 split:bottom-[3.5%] stack:bottom-auto stack:top-full" aria-hidden="true">
             <p className="m-0 flex items-center gap-2.5 whitespace-nowrap text-[.68rem] font-semibold uppercase tracking-[.2em] text-ink/70 dark:text-paper/70">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4fd18b]" />
               {caption}

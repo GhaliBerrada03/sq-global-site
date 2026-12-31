@@ -76,10 +76,12 @@ const ROOF_START = FLOOR_START + LEVELS * FLOOR_SPAN;
 const FITOUT_START = ROOF_START + 1;
 const POOL_START = FITOUT_START + 1;
 const GARDEN_START = POOL_START + 1.1;
+/** Main line, printed on the site board. */
+const SITE_PHONE = "06 61 21 14 20";
 const FURNISH_START = GARDEN_START + 1;
 const BUILD_END = FURNISH_START + 1.3;
 
-const BUILD_SECONDS = 16;
+const BUILD_SECONDS = 14;
 
 const PALETTE = {
   light: {
@@ -108,7 +110,7 @@ const smooth = (a: number, b: number, x: number) => {
 
 export function createSiteScene(
   canvas: HTMLCanvasElement,
-  options: { dark: boolean; still: boolean; onProgress?: (progress: SiteProgress) => void },
+  options: { dark: boolean; still: boolean; onProgress?: (progress: SiteProgress) => void; onReady?: () => void },
 ): SiteScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -484,6 +486,95 @@ export function createSiteScene(
     add(shrub(x, 0, z, s), G + 0.3 + k * 0.06, G + 0.55 + k * 0.06, "pop");
   });
 
+  // ---- Screens and the logo painting: two small canvas textures (no image files for the TVs). ----
+  function canvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void) {
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d");
+    if (ctx) draw(ctx);
+    const texture = new THREE.CanvasTexture(c);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    disposables.push(texture);
+    return { texture, ctx };
+  }
+  const screenTex = canvasTexture(256, 144, (ctx) => {
+    const g = ctx.createLinearGradient(0, 0, 256, 144);
+    g.addColorStop(0, "#0f2236");
+    g.addColorStop(0.55, "#1e4d63");
+    g.addColorStop(1, "#c98a4b");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 144);
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(150, 0);
+    ctx.lineTo(60, 144);
+    ctx.lineTo(0, 144);
+    ctx.fill();
+  }).texture;
+  const screenMat = new THREE.MeshStandardMaterial({ map: screenTex, emissiveMap: screenTex, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.2, metalness: 0.1 });
+  disposables.push(screenMat);
+  /** A lit TV picture, facing +x (rotated for the side walls). */
+  function tvScreen(w: number, h: number, x: number, y: number, z: number) {
+    const screen = solid(new THREE.PlaneGeometry(w, h), screenMat, x, y, z);
+    screen.rotation.y = Math.PI / 2;
+    screen.castShadow = false;
+    return screen;
+  }
+  // Painting: the company mark on an ivory canvas, drawn once the logo file has loaded.
+  const logo = canvasTexture(512, 218, (ctx) => {
+    ctx.fillStyle = "#f4ede1";
+    ctx.fillRect(0, 0, 512, 218);
+  });
+  const logoMat = new THREE.MeshStandardMaterial({ map: logo.texture, roughness: 0.85 });
+  disposables.push(logoMat);
+  // Site board: the contractor's sign every real site has, logo + phone, facing the street.
+  const BURGUNDY = "#651c24";
+  const board = canvasTexture(512, 320, (ctx) => {
+    ctx.fillStyle = "#f4ede1";
+    ctx.fillRect(0, 0, 512, 320);
+    ctx.fillStyle = BURGUNDY;
+    ctx.fillRect(0, 236, 512, 84);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "600 17px system-ui, sans-serif";
+    ctx.fillText("CONSTRUCTION  ·  AMÉNAGEMENT  ·  ÉQUIPEMENT", 256, 204);
+    ctx.fillStyle = "#f4ede1";
+    ctx.font = "700 40px system-ui, sans-serif";
+    ctx.fillText(SITE_PHONE, 256, 279);
+  });
+  const boardMat = new THREE.MeshStandardMaterial({ map: board.texture, roughness: 0.8 });
+  disposables.push(boardMat);
+  {
+    const img = new Image();
+    img.onload = () => {
+      if (logo.ctx) {
+        const w = 400, h = (w * img.height) / img.width;
+        logo.ctx.drawImage(img, (512 - w) / 2, (218 - h) / 2, w, h);
+        logo.texture.needsUpdate = true;
+      }
+      if (board.ctx) {
+        const w = 400, h = (w * img.height) / img.width;
+        board.ctx.drawImage(img, (512 - w) / 2, 96 - h / 2, w, h);
+        board.texture.needsUpdate = true;
+      }
+      requestFrame();
+    };
+    img.src = "/images/logo-mark-dark.png";
+  }
+  {
+    // Front-right corner of the plot, turned to face the starting camera. Up from the first second.
+    const sign = group(5.75, 0, 2.45,
+      box(0.07, 1.55, 0.07, m.steel, -0.6, 0, -0.03, false),
+      box(0.07, 1.55, 0.07, m.steel, 0.6, 0, -0.03, false),
+      box(1.36, 0.87, 0.04, m.steel, 0, 0.68, 0, false),
+      solid(new THREE.PlaneGeometry(1.3, 0.8125), boardMat, 0, 0.68 + 0.435, 0.022),
+    );
+    sign.rotation.y = 0.62;
+    add(sign, 0.05, 0.35, "pop");
+  }
+
   // ---- 9. Furniture & styling: every room is furnished once the house is finished ----
   const U = FURNISH_START;
   const furnish = (obj: THREE.Object3D, k: number) => add(obj, U + k * 0.06, U + 0.25 + k * 0.06, "pop");
@@ -499,7 +590,13 @@ export function createSiteScene(
   ), 1);
   furnish(box(1.0, 0.22, 0.6, m.wood, -2.1, fy, -0.8), 2);
   furnish(group(-0.9, fy, -2.2, cylinder(0.03, 1.3, m.steel, 0, 0, 0, 6), cylinder(0.16, 0.2, m.gold, 0, 1.3, 0)), 3);
-  furnish(group(-3.4, fy, 1.7, cylinder(0.18, 0.35, m.plaster, 0, 0, 0), shrub(0, 0.35, 0, 0.32)), 4);
+  furnish(group(1.25, fy, -2.15, cylinder(0.18, 0.35, m.plaster, 0, 0, 0), shrub(0, 0.35, 0, 0.32)), 4);
+  // TV wall: low media console and a wall-mounted screen on the left wall, facing into the room.
+  furnish(group(LX0 + 0.34, fy, 1.15,
+    box(0.4, 0.34, 1.7, m.wood, 0, 0, 0),
+    box(0.06, 0.78, 1.36, m.steel, -0.17, 0.62, 0, false),
+    tvScreen(1.26, 0.68, -0.135, 1.01, 0),
+  ), 4);
   // Dining: table and six chairs, pendant.
   furnish(group(-0.4, fy, 0.9, box(1.6, 0.06, 0.8, m.wood, 0, 0.5, 0), box(0.2, 0.5, 0.5, m.steel, -0.55, 0, 0, false), box(0.2, 0.5, 0.5, m.steel, 0.55, 0, 0, false)), 5);
   [-0.55, 0, 0.55].forEach((dx, k) => {
@@ -522,9 +619,22 @@ export function createSiteScene(
   for (const x of [-0.35, 1.95]) {
     furnish(group(x, uy, -2.25, box(0.42, 0.4, 0.38, m.wood, 0, 0, 0), cylinder(0.05, 0.25, m.steel, 0, 0.4, 0, 6), cylinder(0.13, 0.16, m.gold, 0, 0.62, 0)), 14);
   }
-  furnish(box(1.3, 0.6, 0.04, m.accent, 0.8, uy + 0.95, -2.5, false), 15);
+  // Hung low, just above the headboard, so it shows under the roof slab from the default view.
+  furnish(group(0.8, uy + 0.84, Z0 + 0.18,
+    box(1.2, 0.56, 0.04, m.gold, 0, 0, 0, false),
+    solid(new THREE.PlaneGeometry(1.1, 0.46), logoMat, 0, 0.28, 0.022),
+  ), 15);
+  // Bedroom TV on the left wall, the armchair turned towards it.
+  furnish(group(UX0 + 0.17, uy + 0.75, 0.45,
+    box(0.05, 0.62, 1.04, m.steel, 0, 0, 0, false),
+    tvScreen(0.94, 0.54, 0.03, 0.31, 0),
+  ), 16);
   furnish(box(1.4, 0.3, 0.42, m.accent, 0.8, uy, -0.2), 16);
-  furnish(group(-0.45, uy, 0.55, box(0.65, 0.3, 0.65, m.gold, 0, 0, 0, false), box(0.65, 0.42, 0.14, m.gold, 0, 0.3, -0.26, false), box(0.14, 0.2, 0.65, m.gold, -0.26, 0.3, 0, false)), 17);
+  {
+    const armchair = group(0.3, uy, 0.62, box(0.65, 0.3, 0.65, m.gold, 0, 0, 0, false), box(0.65, 0.42, 0.14, m.gold, 0, 0.3, -0.26, false), box(0.14, 0.2, 0.65, m.gold, -0.26, 0.3, 0, false));
+    armchair.rotation.y = -Math.PI / 2;
+    furnish(armchair, 17);
+  }
   furnish(group(-0.65, uy, -0.6, cylinder(0.16, 0.32, m.plaster, 0, 0, 0), shrub(0, 0.32, 0, 0.26)), 18);
   // Desk against the partition, with a chair and a lamp.
   furnish(group(2.2, uy, 0.35, box(0.55, 0.05, 1.1, m.wood, 0, 0.7, 0), box(0.5, 0.7, 0.05, m.steel, 0, 0, -0.5, false), box(0.5, 0.7, 0.05, m.steel, 0, 0, 0.5, false), cylinder(0.08, 0.3, m.gold, 0.05, 0.75, -0.35, 8)), 19);
@@ -657,7 +767,7 @@ export function createSiteScene(
     if (p < FITOUT_START) return { y: ROOF_Y, spots: [[1.0, -0.9, 0, 1.0], [-0.5, -0.4, 1, 0.4], [3.4, -1.0, 0, 0.5]] };
     if (p < POOL_START) return { y: BASE_Y, spots: [[-1.6, 0.8, 0, 1.0], [3.1, 0.3, 0, 0.6], [1.0, 2.8, 0, 1.2, 0.44]] };
     if (p < GARDEN_START) return { y: deckH, spots: [[-1.4, 3.5, 0, 0.6], [5.2, 4.3, 1, 0.7], [-0.2, 5.15, 0, 0.5]] };
-    if (p < FURNISH_START) return { y: 0.06, spots: [[-5.1, 3.0, 1, 1.2], [-5.1, -0.8, 1, 1.0], [6.2, 3.2, 1, 0.8, 0]] };
+    if (p < FURNISH_START) return { y: 0.06, spots: [[-5.1, 3.0, 1, 1.2], [-5.1, -0.8, 1, 1.0], [6.0, 3.9, 1, 0.8, 0]] };
     return { y: BASE_Y, spots: [[-0.9, 1.6, 0, 0.8], [2.6, 0.5, 0, 0.9, UP_Y], [-2.6, 1.6, 1, 0.5, UP_Y]] };
   }
 
@@ -907,6 +1017,7 @@ export function createSiteScene(
   renderer.compileAsync(scene, camera).then(() => {
     compiled = true;
     render();
+    options.onReady?.();
   });
   resize();
 

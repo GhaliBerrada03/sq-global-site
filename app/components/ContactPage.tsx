@@ -9,7 +9,7 @@ import { MAPS_URL, mailtoUrl, telUrl, whatsappUrl } from "../lib/contact";
 import { useLanguage } from "./LanguageProvider";
 
 const ICON = "fill-none stroke-current [stroke-width:1.8]";
-const PEOPLE = ["Ismail Seqqaoui", "Soufiane Berrada"];
+const PEOPLE = ["Soufiane Berrada", "Ismail Seqqaoui"];
 const FIELD =
   "w-full rounded-xl border border-line bg-white/70 px-4 py-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent focus:bg-white dark:border-white/15 dark:bg-white/[.04] dark:text-paper dark:placeholder:text-paper/35 dark:focus:border-accent-soft";
 const LABEL = "mb-2 block text-[.68rem] font-bold uppercase tracking-[.18em] text-ink/70 dark:text-paper/65";

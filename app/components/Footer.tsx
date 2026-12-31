@@ -26,14 +26,14 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t-4 border-accent bg-ink-deep text-paper max-[799px]:pb-[64px]">
+    <footer className="border-t-4 border-accent bg-ink-deep text-paper max-[799px]:pb-[84px]">
       <div className="mx-auto grid max-w-[1500px] grid-cols-[1.3fr_.7fr_1fr_1fr] gap-10 px-[4.5vw] py-16 max-[1023px]:grid-cols-2 max-[800px]:px-5 max-[560px]:grid-cols-2 max-[560px]:gap-x-6 max-[560px]:gap-y-9" data-reveal="up">
         <div className="max-[560px]:col-span-2">
           <Link href={localize("/")} aria-label={copy.homeLabel} className="mb-5 inline-block">
             <Image className="h-10 w-auto" src={COMPANY.mark.onDark.src} width={COMPANY.mark.onDark.width} height={COMPANY.mark.onDark.height} sizes="180px" alt={COMPANY.name} />
           </Link>
           <p className="mb-6 max-w-[320px] font-display text-[1.05rem] italic leading-relaxed text-paper/75">{tagline}</p>
-          <Link href={localize("/contact")} className="inline-flex min-h-11 items-center bg-accent px-5 text-[.72rem] font-bold uppercase tracking-[.14em] transition-colors hover:bg-paper hover:text-ink">
+          <Link href={localize("/contact")} className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[.72rem] font-bold uppercase tracking-[.14em] transition-colors hover:bg-paper hover:text-ink">
             {reach.nav.quote}
           </Link>
         </div>

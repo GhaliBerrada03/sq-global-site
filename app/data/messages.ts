@@ -9,7 +9,7 @@ export const MESSAGES = {
     },
     hero: {
       tagline: "L’excellence technique qui transforme vos ambitions en réalité",
-      trades: ["Terrassement", "Gros œuvre", "Villas & riads", "Piscines", "Plans 3D", "Micro-ciment", "Boiseries", "Cuisines professionnelles", "Chambres froides", "Climatisation", "Plomberie", "Électricité"],
+      trades: ["Terrassement", "Gros œuvre", "Villas & riads", "Immeubles", "Locaux professionnels", "Bâtiments industriels", "Piscines", "Plans 3D", "Aménagement intérieur", "Jardins", "Cuisines professionnelles", "Chambres froides", "Climatisation", "Plomberie", "Électricité"],
     },
     video: {
       eyebrow: "SQ Global en mouvement",
@@ -20,7 +20,7 @@ export const MESSAGES = {
       mute: "Couper le son",
     },
     build: {
-      eyebrow: "Projet à la une · Villa à Marrakech",
+      eyebrow: "Étude de cas · Villa avec piscine, Marrakech",
       titleFirst: "Du terrain nu",
       titleSecond: "à la villa livrée.",
       hint: "Faites défiler pour construire",
@@ -36,6 +36,12 @@ export const MESSAGES = {
       titleSecond: "Tous les corps de métier.",
       discover: "Découvrir",
       projectsLink: "Voir les projets de",
+      audienceTitle: "Pour qui nous travaillons",
+      audiences: [
+        { title: "Particuliers", text: "Villas, riads, piscines, extensions et rénovations, du plan 3D à la remise des clés." },
+        { title: "Hôtellerie & restauration", text: "Cuisines professionnelles, chambres froides, bassins et aménagement d’espaces d’accueil." },
+        { title: "Entreprises & industrie", text: "Immeubles, locaux professionnels et bâtiments industriels, avec leurs installations techniques." },
+      ],
     },
     projects: {
       eyebrow: "02 / Sélection de chantiers",
@@ -118,7 +124,7 @@ export const MESSAGES = {
       },
       projects: {
         title: "Réalisations et chantiers à Marrakech | SQ Global Équipement",
-        description: "Parcourez les projets de SQ Global Équipement : villas, riads, piscines, chantiers et conceptions 3D réalisés à Marrakech.",
+        description: "Parcourez les projets de SQ Global Équipement à Marrakech : villas, riads, piscines, cuisines professionnelles, hôtellerie, gros œuvre et conceptions 3D.",
       },
     },
   },
@@ -132,7 +138,7 @@ export const MESSAGES = {
     },
     hero: {
       tagline: "Technical excellence that turns your ambitions into reality",
-      trades: ["Earthworks", "Structural work", "Villas & riads", "Pools", "3D plans", "Microcement", "Woodwork", "Professional kitchens", "Cold rooms", "Air conditioning", "Plumbing", "Electrical"],
+      trades: ["Earthworks", "Structural work", "Villas & riads", "Apartment buildings", "Commercial spaces", "Industrial buildings", "Pools", "3D plans", "Interior design", "Gardens", "Professional kitchens", "Cold rooms", "Air conditioning", "Plumbing", "Electrical"],
     },
     video: {
       eyebrow: "SQ Global in motion",
@@ -143,7 +149,7 @@ export const MESSAGES = {
       mute: "Turn sound off",
     },
     build: {
-      eyebrow: "Featured project · Villa in Marrakech",
+      eyebrow: "Case study · Villa with pool, Marrakech",
       titleFirst: "From bare land",
       titleSecond: "to a finished villa.",
       hint: "Scroll to build",
@@ -159,6 +165,12 @@ export const MESSAGES = {
       titleSecond: "Every trade, covered.",
       discover: "Explore service",
       projectsLink: "See projects for",
+      audienceTitle: "Who we work for",
+      audiences: [
+        { title: "Homeowners", text: "Villas, riads, pools, extensions and renovations, from 3D plan to handover." },
+        { title: "Hotels & restaurants", text: "Professional kitchens, cold rooms, pools and fit-out of guest spaces." },
+        { title: "Businesses & industry", text: "Apartment buildings, commercial spaces and industrial buildings, with their technical systems." },
+      ],
     },
     projects: {
       eyebrow: "02 / Selected projects",
@@ -241,7 +253,7 @@ export const MESSAGES = {
       },
       projects: {
         title: "Construction projects in Marrakech | SQ Global Équipement",
-        description: "Explore SQ Global Équipement projects in Marrakech, including villas, riads, swimming pools, active construction sites and 3D designs.",
+        description: "Explore SQ Global Équipement projects in Marrakech: villas, riads, pools, professional kitchens, hospitality, structural work and 3D designs.",
       },
     },
   },

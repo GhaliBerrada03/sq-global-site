@@ -77,7 +77,7 @@ export default function Process() {
           {copy.steps.map(([title, description], index) => {
             return (
               <li className="group relative max-[560px]:pb-10 max-[560px]:pl-20" key={title} data-reveal="flip" data-reveal-delay={index * 130}>
-                <span className="relative z-10 mb-7 grid h-[54px] w-[54px] place-items-center border-2 border-accent bg-paper text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-paper dark:bg-ink-deep dark:text-accent-soft dark:group-hover:bg-accent max-[560px]:absolute max-[560px]:left-0 max-[560px]:top-0 max-[560px]:mb-0">
+                <span className="relative z-10 mb-7 grid h-[54px] w-[54px] place-items-center rounded-full border-2 border-accent bg-paper text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-paper dark:bg-ink-deep dark:text-accent-soft dark:group-hover:bg-accent max-[560px]:absolute max-[560px]:left-0 max-[560px]:top-0 max-[560px]:mb-0">
                   <StepIcon index={index} />
                 </span>
                 <p className="mb-2 font-display text-[1.6rem] italic leading-none text-accent dark:text-accent-soft">

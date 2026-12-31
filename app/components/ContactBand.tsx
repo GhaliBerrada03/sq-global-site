@@ -30,13 +30,14 @@ export default function ContactBand() {
           <p className="m-0 max-w-[560px] text-[1.02rem] leading-[1.75] text-paper/75">{copy.text}</p>
         </div>
         <div className="flex flex-wrap gap-3 max-[560px]:w-full max-[560px]:flex-col">
-          <Link href={localize("/contact")} className="inline-flex min-h-[56px] items-center justify-center gap-3 bg-paper px-7 text-[.8rem] font-bold uppercase tracking-[.14em] text-ink transition-colors hover:bg-accent-soft">
-            {copy.quote} <ArrowIcon size={16} />
+          <Link href={localize("/contact")} className="group inline-flex min-h-[56px] items-center justify-between gap-4 rounded-full bg-paper py-1.5 pl-7 pr-1.5 text-[.8rem] font-bold uppercase tracking-[.14em] text-ink transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_18px_44px_rgba(212,183,135,.25)]">
+            {copy.quote}
+            <span className="grid h-[44px] w-[44px] place-items-center rounded-full bg-accent text-paper transition-transform duration-300 group-hover:-rotate-45"><ArrowIcon size={16} /></span>
           </Link>
-          <a href={whatsappUrl(REACH[locale].quick.whatsappMessage)} target="_blank" rel="noreferrer" className="inline-flex min-h-[56px] items-center justify-center gap-2.5 bg-[#1f8f4e] px-6 text-[.8rem] font-bold uppercase tracking-[.14em] text-white transition-colors hover:bg-[#187540]">
+          <a href={whatsappUrl(REACH[locale].quick.whatsappMessage)} target="_blank" rel="noreferrer" className="inline-flex min-h-[56px] items-center justify-center gap-2.5 rounded-full bg-[#1f8f4e] px-7 text-[.8rem] font-bold uppercase tracking-[.14em] text-white transition-colors hover:bg-[#187540]">
             <WhatsAppIcon className={`h-5 w-5 ${ICON}`} /> {copy.whatsapp}
           </a>
-          <a href={telUrl()} className="inline-flex min-h-[56px] items-center justify-center gap-2.5 border border-paper/45 px-6 text-[.8rem] font-bold uppercase tracking-[.14em] transition-colors hover:border-paper hover:bg-paper/10">
+          <a href={telUrl()} className="inline-flex min-h-[56px] items-center justify-center gap-2.5 rounded-full border border-paper/45 px-7 text-[.8rem] font-bold uppercase tracking-[.14em] transition-colors hover:border-paper hover:bg-paper/10">
             <PhoneIcon className={`h-5 w-5 ${ICON}`} /> {copy.call}
           </a>
         </div>

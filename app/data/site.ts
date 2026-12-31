@@ -90,26 +90,28 @@ export type Project = {
   width: number;
   height: number;
   title: Localized;
+  /** Kind of work shown on the card, so the range (kitchens, riads, pools...) is visible at a glance. */
+  service: Localized;
 };
 
 export const PROJECTS: Project[] = [
-  { id: "villa-piscine-verte", category: "realizations", width: 960, height: 1280, title: { fr: "Villa contemporaine & piscine", en: "Contemporary villa & pool" } },
-  { id: "riad-piscine", category: "realizations", width: 960, height: 1280, title: { fr: "Riad avec piscine", en: "Riad with pool" } },
-  { id: "villa-piscine-jardin", category: "realizations", width: 960, height: 1280, title: { fr: "Piscine paysagée", en: "Landscaped pool" } },
-  { id: "riad-galerie", category: "realizations", width: 960, height: 1280, title: { fr: "Galerie de riad", en: "Riad gallery" } },
-  { id: "cuisine", category: "realizations", width: 960, height: 1280, title: { fr: "Cuisine professionnelle", en: "Professional kitchen" } },
-  { id: "riad-patio", category: "works", width: 960, height: 1280, title: { fr: "Patio de riad", en: "Riad courtyard" } },
-  { id: "riad-facade", category: "works", width: 960, height: 1280, title: { fr: "Façade sur patio", en: "Courtyard facade" } },
-  { id: "camp-desert", category: "works", width: 1280, height: 960, title: { fr: "Bassins & tentes", en: "Pools & desert tents" } },
-  { id: "coffrage", category: "works", width: 1208, height: 1600, title: { fr: "Coffrage de dalle", en: "Slab formwork" } },
-  { id: "villa-structure", category: "works", width: 1280, height: 720, title: { fr: "Structure de villa", en: "Villa structure" } },
-  { id: "villa-murs", category: "works", width: 1280, height: 720, title: { fr: "Élévation des murs", en: "Wall construction" } },
-  { id: "gros-oeuvre-maison", category: "works", width: 1280, height: 960, title: { fr: "Gros œuvre", en: "Structural works" } },
-  { id: "piscine-revetement", category: "works", width: 960, height: 1280, title: { fr: "Pose du revêtement", en: "Pool tiling" } },
-  { id: "piscine-technique", category: "works", width: 960, height: 1280, title: { fr: "Réseaux de piscine", en: "Pool systems" } },
-  { id: "piscine-demolition", category: "works", width: 960, height: 1280, title: { fr: "Démolition de piscine", en: "Pool demolition" } },
-  { id: "extension-toit", category: "concepts", width: 1179, height: 820, title: { fr: "Extension en toiture", en: "Rooftop extension" } },
-  { id: "plan-3d", category: "concepts", width: 800, height: 571, title: { fr: "Plan 3D de villa", en: "3D villa concept" } },
+  { id: "villa-piscine-verte", category: "realizations", width: 960, height: 1280, title: { fr: "Villa contemporaine & piscine", en: "Contemporary villa & pool" }, service: { fr: "Villa & piscine", en: "Villa & pool" } },
+  { id: "cuisine", category: "realizations", width: 960, height: 1280, title: { fr: "Cuisine professionnelle", en: "Professional kitchen" }, service: { fr: "Cuisine pro", en: "Pro kitchen" } },
+  { id: "riad-piscine", category: "realizations", width: 960, height: 1280, title: { fr: "Riad avec piscine", en: "Riad with pool" }, service: { fr: "Riad", en: "Riad" } },
+  { id: "camp-desert", category: "works", width: 1280, height: 960, title: { fr: "Bassins & tentes", en: "Pools & desert tents" }, service: { fr: "Hôtellerie", en: "Hospitality" } },
+  { id: "coffrage", category: "works", width: 1208, height: 1600, title: { fr: "Coffrage de dalle", en: "Slab formwork" }, service: { fr: "Gros œuvre", en: "Structure" } },
+  { id: "villa-piscine-jardin", category: "realizations", width: 960, height: 1280, title: { fr: "Piscine paysagée", en: "Landscaped pool" }, service: { fr: "Piscine", en: "Pool" } },
+  { id: "riad-galerie", category: "realizations", width: 960, height: 1280, title: { fr: "Galerie de riad", en: "Riad gallery" }, service: { fr: "Riad", en: "Riad" } },
+  { id: "riad-patio", category: "works", width: 960, height: 1280, title: { fr: "Patio de riad", en: "Riad courtyard" }, service: { fr: "Riad", en: "Riad" } },
+  { id: "riad-facade", category: "works", width: 960, height: 1280, title: { fr: "Façade sur patio", en: "Courtyard facade" }, service: { fr: "Riad", en: "Riad" } },
+  { id: "villa-structure", category: "works", width: 1280, height: 720, title: { fr: "Structure de villa", en: "Villa structure" }, service: { fr: "Gros œuvre", en: "Structure" } },
+  { id: "villa-murs", category: "works", width: 1280, height: 720, title: { fr: "Élévation des murs", en: "Wall construction" }, service: { fr: "Gros œuvre", en: "Structure" } },
+  { id: "gros-oeuvre-maison", category: "works", width: 1280, height: 960, title: { fr: "Gros œuvre", en: "Structural works" }, service: { fr: "Gros œuvre", en: "Structure" } },
+  { id: "piscine-revetement", category: "works", width: 960, height: 1280, title: { fr: "Pose du revêtement", en: "Pool tiling" }, service: { fr: "Piscine", en: "Pool" } },
+  { id: "piscine-technique", category: "works", width: 960, height: 1280, title: { fr: "Réseaux de piscine", en: "Pool systems" }, service: { fr: "Piscine", en: "Pool" } },
+  { id: "piscine-demolition", category: "works", width: 960, height: 1280, title: { fr: "Démolition de piscine", en: "Pool demolition" }, service: { fr: "Démolition", en: "Demolition" } },
+  { id: "extension-toit", category: "concepts", width: 1179, height: 820, title: { fr: "Extension en toiture", en: "Rooftop extension" }, service: { fr: "Extension", en: "Extension" } },
+  { id: "plan-3d", category: "concepts", width: 800, height: 571, title: { fr: "Plan 3D de villa", en: "3D villa concept" }, service: { fr: "Plan 3D", en: "3D plan" } },
 ];
 
 type JourneyStep = {

@@ -34,7 +34,22 @@ type ReachCopy = {
     proofs: [string, string][];
     stats: string;
     figures: [string, string][];
-    image: { caption: string; alt: string };
+    /** Live caption of the 3D building as it assembles. `{n}` is the floor number. */
+    scene: {
+      label: string;
+      rotate: string;
+      controls: { left: string; right: string; zoomIn: string; zoomOut: string; reset: string };
+      plan: string;
+      earthworks: string;
+      foundations: string;
+      structure: string;
+      technical: string;
+      fitout: string;
+      pool: string;
+      garden: string;
+      furnish: string;
+      delivered: string;
+    };
   };
   projectTypes: ProjectType[];
   page: {
@@ -109,32 +124,44 @@ export const REACH: Record<Locale, ReachCopy> = {
       allExpertise: "Toutes nos expertises",
     },
     hero: {
-      eyebrow: "Construction & aménagement · Marrakech",
-      titleLines: ["Votre villa,", "de l’idée", "à la clé remise."],
-      side: "Plan 3D, gros œuvre, piscine et finitions. Une seule équipe.",
-      description: "Une seule équipe s’occupe de tout : plan 3D, construction, piscine et finitions. Un devis clair poste par poste et un suivi régulier : vous savez toujours où en est votre projet.",
+      eyebrow: "Construction · Aménagement · Équipement · Marrakech",
+      titleLines: ["Construire,", "aménager,", "équiper."],
+      side: "Particuliers, hôtels, restaurants et entreprises. Une seule équipe.",
+      description: "Villas, riads, immeubles, locaux professionnels, piscines, cuisines professionnelles : du terrassement aux finitions, une seule équipe mène votre projet, avec un devis clair poste par poste.",
       quote: "Recevoir mon devis",
       reassurance: "Sans engagement",
-      watch: "Voir une villa se construire",
+      watch: "Voir un projet prendre forme",
       callLabel: "Ou appelez",
       proofs: [
-        ["Plan 3D avant travaux", "Vous voyez votre villa avant le premier coup de pelle."],
+        ["Plan 3D avant travaux", "Vous voyez votre projet avant le premier coup de pelle."],
         ["Devis poste par poste", "Un budget clair dès le départ."],
         ["Un seul interlocuteur", "Tous les corps de métier, une équipe."],
       ],
       stats: "projets en images",
       figures: [
-        ["3D", "Plan avant travaux"],
+        ["5", "Pôles d’expertise"],
         ["1", "Interlocuteur unique"],
       ],
-      image: {
-        caption: "Villa livrée · Marrakech",
-        alt: "Villa avec piscine construite à Marrakech par SQ Global Équipement",
+      scene: {
+        label: "Maquette 3D d’une villa contemporaine qui se construit étape par étape : plan 3D, terrassement, fondations, gros œuvre, installations techniques, aménagement intérieur et cuisine, piscine, jardins puis mobilier",
+        rotate: "Glissez pour tourner autour de la villa",
+        controls: { left: "Tourner à gauche", right: "Tourner à droite", zoomIn: "Zoomer", zoomOut: "Dézoomer", reset: "Vue initiale" },
+        plan: "Plan 3D & implantation",
+        earthworks: "Terrassement & sous-sol",
+        foundations: "Fondations",
+        structure: "Gros œuvre · Niveau {n}",
+        technical: "Climatisation · Plomberie · Électricité",
+        fitout: "Aménagement intérieur & cuisine",
+        pool: "Piscine",
+        garden: "Jardins & extérieurs",
+        furnish: "Mobilier & décoration",
+        delivered: "Projet livré, clé en main",
       },
     },
     projectTypes: [
       { id: "villa", label: "Villa" },
       { id: "riad", label: "Riad" },
+      { id: "batiment", label: "Immeuble / local pro" },
       { id: "piscine", label: "Piscine" },
       { id: "renovation", label: "Rénovation" },
       { id: "amenagement", label: "Aménagement" },
@@ -195,7 +222,7 @@ export const REACH: Record<Locale, ReachCopy> = {
       eyebrow: "Parlons de votre projet",
       titleFirst: "Un projet en tête ?",
       titleSecond: "Écrivez-nous.",
-      text: "Un message suffit pour démarrer : nous vous recontactons pour en parler, puis préparer une étude et un devis détaillé.",
+      text: "Villa, riad, local professionnel, cuisine pro ou rénovation : un message suffit pour démarrer. Nous vous recontactons pour en parler, puis préparer une étude et un devis détaillé.",
       quote: "Demander un devis",
       whatsapp: "WhatsApp",
       call: "Appeler",
@@ -221,32 +248,44 @@ export const REACH: Record<Locale, ReachCopy> = {
       allExpertise: "All our services",
     },
     hero: {
-      eyebrow: "Construction & design · Marrakech",
-      titleLines: ["Your villa,", "from idea", "to keys in hand."],
-      side: "3D plan, structure, pool and finishes. One single team.",
-      description: "One team handles everything: 3D plan, construction, pool and finishes. A clear, itemised quote and regular updates, so you always know where your project stands.",
+      eyebrow: "Construction · Fit-out · Equipment · Marrakech",
+      titleLines: ["Build,", "fit out,", "equip."],
+      side: "Homeowners, hotels, restaurants and businesses. One single team.",
+      description: "Villas, riads, apartment buildings, commercial spaces, pools and professional kitchens: from earthworks to finishes, one team runs your project, with a clear itemised quote.",
       quote: "Get my quote",
       reassurance: "No commitment",
-      watch: "Watch a villa being built",
+      watch: "Watch a project take shape",
       callLabel: "Or call",
       proofs: [
-        ["3D plan before work starts", "See your villa before the first dig."],
+        ["3D plan before work starts", "See your project before the first dig."],
         ["Itemised quote", "A clear budget from day one."],
         ["One point of contact", "Every trade, one team."],
       ],
       stats: "projects in pictures",
       figures: [
-        ["3D", "Plan before work starts"],
+        ["5", "Areas of expertise"],
         ["1", "Point of contact"],
       ],
-      image: {
-        caption: "Delivered villa · Marrakech",
-        alt: "Villa with a pool built in Marrakech by SQ Global Équipement",
+      scene: {
+        label: "3D model of a contemporary villa assembling step by step: 3D plan, earthworks, foundations, structure, technical installations, interior fit-out and kitchen, pool, gardens and furniture",
+        rotate: "Drag to walk around the villa",
+        controls: { left: "Turn left", right: "Turn right", zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view" },
+        plan: "3D plan & site layout",
+        earthworks: "Earthworks & basement",
+        foundations: "Foundations",
+        structure: "Structure · Level {n}",
+        technical: "HVAC · Plumbing · Electrical",
+        fitout: "Interior fit-out & kitchen",
+        pool: "Swimming pool",
+        garden: "Gardens & landscaping",
+        furnish: "Furniture & styling",
+        delivered: "Delivered, turnkey",
       },
     },
     projectTypes: [
       { id: "villa", label: "Villa" },
       { id: "riad", label: "Riad" },
+      { id: "batiment", label: "Building / commercial" },
       { id: "piscine", label: "Pool" },
       { id: "renovation", label: "Renovation" },
       { id: "amenagement", label: "Interior & exterior" },
@@ -307,7 +346,7 @@ export const REACH: Record<Locale, ReachCopy> = {
       eyebrow: "Let’s talk about your project",
       titleFirst: "Have a project in mind?",
       titleSecond: "Write to us.",
-      text: "One message is enough to start: we’ll get back to you to talk it through, then prepare a study and a detailed quote.",
+      text: "Villa, riad, commercial space, professional kitchen or renovation: one message is enough to start. We’ll get back to you to talk it through, then prepare a study and a detailed quote.",
       quote: "Request a quote",
       whatsapp: "WhatsApp",
       call: "Call",

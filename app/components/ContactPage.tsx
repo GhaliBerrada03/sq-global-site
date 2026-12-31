@@ -11,7 +11,7 @@ import { useLanguage } from "./LanguageProvider";
 const ICON = "fill-none stroke-current [stroke-width:1.8]";
 const PEOPLE = ["Ismail Seqqaoui", "Soufiane Berrada"];
 const FIELD =
-  "w-full border border-line bg-white/70 px-4 py-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent focus:bg-white dark:border-white/15 dark:bg-white/[.04] dark:text-paper dark:placeholder:text-paper/35 dark:focus:border-accent-soft";
+  "w-full rounded-xl border border-line bg-white/70 px-4 py-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent focus:bg-white dark:border-white/15 dark:bg-white/[.04] dark:text-paper dark:placeholder:text-paper/35 dark:focus:border-accent-soft";
 const LABEL = "mb-2 block text-[.68rem] font-bold uppercase tracking-[.18em] text-ink/70 dark:text-paper/65";
 
 /**
@@ -111,9 +111,9 @@ export default function ContactPage() {
               target="_blank"
               rel="noreferrer"
               data-reveal="right"
-              className="group relative flex items-center gap-6 overflow-hidden bg-[#1f8f4e] p-8 text-white shadow-[0_30px_70px_rgba(0,0,0,.35)] transition-transform hover:-translate-y-1 max-[480px]:gap-4 max-[480px]:p-6"
+              className="group relative flex items-center gap-6 overflow-hidden rounded-[22px] bg-[#1f8f4e] p-8 text-white shadow-[0_30px_70px_rgba(0,0,0,.35)] transition-transform hover:-translate-y-1 max-[480px]:gap-4 max-[480px]:p-6"
             >
-              <span className="grid h-16 w-16 shrink-0 place-items-center bg-white/15 max-[480px]:h-12 max-[480px]:w-12">
+              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-white/15 max-[480px]:h-12 max-[480px]:w-12">
                 <WhatsAppIcon className={`h-8 w-8 max-[480px]:h-6 max-[480px]:w-6 ${ICON}`} />
               </span>
               <span className="min-w-0 flex-1">
@@ -126,7 +126,7 @@ export default function ContactPage() {
             </a>
 
             <div className="grid grid-cols-2 gap-4 max-[640px]:grid-cols-1">
-              <div className="border border-white/12 bg-white/[.04] p-6" data-reveal="up" data-reveal-delay="100">
+              <div className="rounded-[22px] border border-white/12 bg-white/[.04] p-6" data-reveal="up" data-reveal-delay="100">
                 <PhoneIcon className={`mb-4 h-6 w-6 text-accent-soft ${ICON}`} />
                 <h3 className="mb-1 font-display text-[1.4rem] font-normal">{copy.callTitle}</h3>
                 <p className="mb-4 text-sm text-paper/60">{copy.callText}</p>
@@ -140,7 +140,7 @@ export default function ContactPage() {
                   ))}
                 </ul>
               </div>
-              <div className="border border-white/12 bg-white/[.04] p-6" data-reveal="up" data-reveal-delay="180">
+              <div className="rounded-[22px] border border-white/12 bg-white/[.04] p-6" data-reveal="up" data-reveal-delay="180">
                 <MailIcon className={`mb-4 h-6 w-6 text-accent-soft ${ICON}`} />
                 <h3 className="mb-1 font-display text-[1.4rem] font-normal">{copy.emailTitle}</h3>
                 <p className="mb-4 text-sm text-paper/60">{copy.emailText}</p>
@@ -162,7 +162,7 @@ export default function ContactPage() {
       {/* Quote request form + what happens next */}
       <section className="px-[4.5vw] py-24 text-ink dark:text-paper max-[800px]:px-5 max-[800px]:py-16" id="devis">
         <div className="mx-auto grid max-w-[1500px] grid-cols-[1.4fr_.8fr] gap-16 max-[1023px]:grid-cols-1 max-[1023px]:gap-12">
-          <form onSubmit={sendWhatsapp} noValidate data-reveal="up" className="border-t-4 border-accent bg-paper p-10 shadow-[0_30px_80px_rgba(0,0,0,.12)] dark:bg-[#1b1b1b] max-[640px]:p-6">
+          <form onSubmit={sendWhatsapp} noValidate data-reveal="up" className="overflow-hidden rounded-[26px] border-t-4 border-accent bg-paper p-10 shadow-[0_30px_80px_rgba(0,0,0,.12)] dark:bg-[#1b1b1b] max-[640px]:p-6">
             <p className="mb-3 text-[.7rem] font-bold uppercase tracking-[.2em] text-accent dark:text-accent-soft">{copy.formEyebrow}</p>
             <h2 className="mb-2 font-display text-[clamp(1.8rem,3vw,2.6rem)] font-normal leading-tight">{copy.formTitle}</h2>
             <p className="mb-8 text-sm text-muted dark:text-paper/60">{copy.formIntro}</p>
@@ -180,7 +180,7 @@ export default function ContactPage() {
                       onChange={(event) => update("type")(event.target.value)}
                       className="peer sr-only"
                     />
-                    <span className="inline-flex min-h-11 items-center border border-line px-4 text-[.76rem] font-bold uppercase tracking-[.1em] transition-colors hover:border-accent peer-checked:border-accent peer-checked:bg-accent peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent dark:border-white/20 dark:hover:border-accent-soft">
+                    <span className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-[.76rem] font-bold uppercase tracking-[.1em] transition-colors hover:border-accent peer-checked:border-accent peer-checked:bg-accent peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent dark:border-white/20 dark:hover:border-accent-soft">
                       {type.label}
                     </span>
                   </label>
@@ -209,10 +209,10 @@ export default function ContactPage() {
 
             <p className="mb-4 min-h-[1.25rem] text-sm font-semibold text-accent dark:text-accent-soft" role="alert" aria-live="assertive">{error}</p>
             <div className="flex flex-wrap gap-3">
-              <button type="submit" className="inline-flex min-h-[54px] flex-1 items-center justify-center gap-2.5 bg-[#1f8f4e] px-7 text-[.8rem] font-bold uppercase tracking-[.14em] text-white transition-colors hover:bg-[#187540]">
+              <button type="submit" className="inline-flex min-h-[54px] flex-1 items-center justify-center gap-2.5 rounded-full bg-[#1f8f4e] px-7 text-[.8rem] font-bold uppercase tracking-[.14em] text-white transition-colors hover:bg-[#187540]">
                 <WhatsAppIcon className={`h-5 w-5 ${ICON}`} /> {copy.sendWhatsapp}
               </button>
-              <button type="button" onClick={sendEmail} className="inline-flex min-h-[54px] flex-1 items-center justify-center gap-2.5 border border-ink/30 px-7 text-[.8rem] font-bold uppercase tracking-[.14em] transition-colors hover:border-accent hover:text-accent dark:border-white/30 dark:hover:border-accent-soft dark:hover:text-accent-soft">
+              <button type="button" onClick={sendEmail} className="inline-flex min-h-[54px] flex-1 items-center justify-center gap-2.5 rounded-full border border-ink/30 px-7 text-[.8rem] font-bold uppercase tracking-[.14em] transition-colors hover:border-accent hover:text-accent dark:border-white/30 dark:hover:border-accent-soft dark:hover:text-accent-soft">
                 <MailIcon className={`h-5 w-5 ${ICON}`} /> {copy.sendEmail}
               </button>
             </div>
@@ -225,7 +225,7 @@ export default function ContactPage() {
               <span className="absolute bottom-6 left-[21px] top-6 w-[2px] bg-accent/40" aria-hidden="true" />
               {copy.next.map(([title, text], index) => (
                 <li key={title} className="relative flex gap-5 pb-9 last:pb-0">
-                  <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center border-2 border-accent bg-paper font-display italic text-accent dark:bg-ink-deep dark:text-accent-soft">
+                  <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-accent bg-paper font-display italic text-accent dark:bg-ink-deep dark:text-accent-soft">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="pt-1.5">

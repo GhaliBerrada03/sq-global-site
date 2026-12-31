@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +9,7 @@ import { MESSAGES } from "../data/messages";
 import { REACH } from "../data/reach";
 import { PROJECTS } from "../data/site";
 import { useLanguage } from "./LanguageProvider";
+import type { SiteProgress, SiteScene } from "./hero/siteScene";
 
 /** Each headline line gets its own voice: italic serif, upright serif, light sans. */
 const LINE_STYLES = [
@@ -26,6 +26,103 @@ export default function Hero() {
   const trades = MESSAGES[locale].hero.trades;
   const sectionRef = useRef<HTMLElement>(null);
   const figures: [string, string][] = [...copy.figures, [String(PROJECTS.length), copy.stats]];
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sceneRef = useRef<SiteScene | null>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const [caption, setCaption] = useState(copy.scene.plan);
+  const [turned, setTurned] = useState(false);
+  const [ready, setReady] = useState(false);
+  // The scene is created once; captions must follow a language switch.
+  const sceneCopy = useRef(copy.scene);
+  sceneCopy.current = copy.scene;
+
+  // 3D building that assembles on a loop (hero/siteScene.ts). three.js is loaded
+  // after first paint so the headline never waits for it; the canvas fades in.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let scene: SiteScene | null = null;
+    let disposed = false;
+    const root = document.documentElement;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const describe = ({ stage, floor }: SiteProgress) => {
+      const text = sceneCopy.current;
+      return stage === "structure" ? text.structure.replace("{n}", String(floor)) : text[stage];
+    };
+
+    let visible = true;
+    const sync = () => (visible && !document.hidden ? scene?.start() : scene?.stop());
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    const themeWatch = new MutationObserver(() => scene?.setDark(root.classList.contains("dark")));
+    const onResize = () => scene?.resize();
+    const onMove = (event: PointerEvent) =>
+      scene?.setPointer(event.clientX / window.innerWidth - 0.5, event.clientY / window.innerHeight - 0.5);
+
+    // Drag (mouse) or horizontal swipe (touch) turns the model; vertical swipes still scroll the page.
+    let dragX: number | null = null;
+    let dragY = 0;
+    const onDown = (event: PointerEvent) => {
+      if (event.button !== 0) return;
+      dragX = event.clientX;
+      dragY = event.clientY;
+      canvas.setPointerCapture(event.pointerId);
+    };
+    const onDrag = (event: PointerEvent) => {
+      if (dragX === null) return;
+      // Mouse can also tilt the view; on touch, vertical movement belongs to page scrolling.
+      const tiltBy = event.pointerType === "mouse" ? (event.clientY - dragY) * 0.005 : 0;
+      scene?.rotateBy((event.clientX - dragX) * 0.008, tiltBy);
+      dragX = event.clientX;
+      dragY = event.clientY;
+      setTurned(true);
+    };
+    const onUp = () => {
+      if (dragX === null) return;
+      dragX = null;
+      scene?.release();
+    };
+
+    import("./hero/siteScene").then(({ createSiteScene }) => {
+      if (disposed) return;
+      scene = sceneRef.current = createSiteScene(canvas, {
+        dark: root.classList.contains("dark"),
+        still,
+        onProgress: (progress) => {
+          setCaption(describe(progress));
+          if (barRef.current) barRef.current.style.transform = `scaleX(${progress.ratio})`;
+        },
+      });
+      setReady(true);
+      io.observe(canvas);
+      themeWatch.observe(root, { attributes: true, attributeFilter: ["class"] });
+      window.addEventListener("resize", onResize);
+      document.addEventListener("visibilitychange", sync);
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) window.addEventListener("pointermove", onMove);
+      canvas.addEventListener("pointerdown", onDown);
+      canvas.addEventListener("pointermove", onDrag);
+      canvas.addEventListener("pointerup", onUp);
+      canvas.addEventListener("pointercancel", onUp);
+      sync();
+    });
+
+    return () => {
+      disposed = true;
+      io.disconnect();
+      themeWatch.disconnect();
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onDrag);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onUp);
+      document.removeEventListener("visibilitychange", sync);
+      scene?.dispose();
+      sceneRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -34,50 +131,66 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       // The entrance is pure CSS (globals.css, "Hero intro") so it starts on first paint.
       const scroll = { trigger: section, start: "top top", end: "bottom top", scrub: true };
-      gsap.to("[data-hero-media]", { yPercent: 10, scale: 1.06, ease: "none", scrollTrigger: scroll });
+      gsap.to("[data-hero-media]", { yPercent: 12, ease: "none", scrollTrigger: scroll });
       gsap.to("[data-hero-copy]", { yPercent: -12, autoAlpha: 0, ease: "none", scrollTrigger: { ...scroll, start: "20% top", end: "70% top" } });
     }, section);
 
-    // Pointer: the villa drifts a little against the type.
-    let onMove: ((event: PointerEvent) => void) | null = null;
-    const media = section.querySelector("[data-hero-drift]");
-    if (media && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      const x = gsap.quickTo(media, "x", { duration: 1.4, ease: "power3.out" });
-      const y = gsap.quickTo(media, "y", { duration: 1.4, ease: "power3.out" });
-      onMove = (event) => {
-        x((event.clientX / window.innerWidth - 0.5) * -24);
-        y((event.clientY / window.innerHeight - 0.5) * -14);
-      };
-      section.addEventListener("pointermove", onMove);
-    }
-
-    return () => {
-      if (onMove) section.removeEventListener("pointermove", onMove);
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
     <>
       <section ref={sectionRef} id="top" className="relative isolate overflow-hidden bg-paper text-ink transition-colors duration-500 dark:bg-[#050505] dark:text-paper split:h-[100svh] split:min-h-[640px]">
-        {/* The villa, unframed, dissolving into the background (ivory by day, night in dark mode). */}
-        <div data-hero-media className="hero-media pointer-events-none -z-10 split:absolute split:inset-y-0 split:right-0 split:w-[62vw] stack:relative stack:aspect-[4/5] stack:max-h-[48svh] stack:w-full">
-          <div data-hero-drift className="absolute inset-[-3%]">
-            <Image
-              src="/images/featured-villa-cover.webp"
-              alt={copy.image.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 62vw, 100vw"
-              quality={82}
-              className="object-cover object-[50%_35%] dark:[filter:brightness(.86)_saturate(.92)_contrast(1.04)]"
-            />
+        {/* The 3D building site, floating unframed beside the type. */}
+        <div data-hero-media className="-z-10 split:absolute split:inset-y-0 split:right-0 split:w-[60vw] stack:relative stack:mx-auto stack:aspect-square stack:max-h-[46svh] stack:w-full">
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={copy.scene.label}
+            className={`absolute inset-0 h-full w-full cursor-grab touch-pan-y select-none transition-opacity duration-[1200ms] active:cursor-grabbing ${ready ? "opacity-100" : "opacity-0"}`}
+          />
+          {/* View controls: turn, zoom, reset. */}
+          <div className={`absolute right-[3%] top-1/2 flex -translate-y-1/2 flex-col gap-2 transition-opacity duration-700 stack:right-1 ${ready ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+            {([
+              ["left", () => sceneRef.current?.nudge(Math.PI / 4), "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"],
+              ["right", () => sceneRef.current?.nudge(-Math.PI / 4), "m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"],
+              ["zoomIn", () => sceneRef.current?.zoomBy(1.2), "M12 5v14M5 12h14"],
+              ["zoomOut", () => sceneRef.current?.zoomBy(1 / 1.2), "M5 12h14"],
+              ["reset", () => sceneRef.current?.resetView(), "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"],
+            ] as const).map(([key, action, path]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => { action(); setTurned(true); }}
+                aria-label={copy.scene.controls[key]}
+                title={copy.scene.controls[key]}
+                className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 bg-paper/80 text-ink/75 shadow-[0_8px_24px_rgba(0,0,0,.08)] backdrop-blur-md transition-colors hover:border-accent hover:bg-accent hover:text-paper dark:border-white/12 dark:bg-[#111]/80 dark:text-paper/80 dark:hover:border-accent-soft dark:hover:bg-accent-soft dark:hover:text-[#0a0a0a] stack:h-9 stack:w-9"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>
+              </button>
+            ))}
+          </div>
+          {/* Live caption: what is being built right now, with the build's progress. */}
+          <div className="pointer-events-none absolute bottom-[7%] left-[42%] flex w-[260px] -translate-x-1/2 flex-col items-center gap-2.5 split:bottom-[3.5%] stack:bottom-[0%]" aria-hidden="true">
+            <p className="m-0 flex items-center gap-2.5 whitespace-nowrap text-[.68rem] font-semibold uppercase tracking-[.2em] text-ink/70 dark:text-paper/70">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4fd18b]" />
+              {caption}
+            </p>
+            <span className="block h-[2px] w-full overflow-hidden rounded-full bg-ink/12 dark:bg-paper/15">
+              <span ref={barRef} className="block h-full w-full origin-left scale-x-0 bg-accent dark:bg-accent-soft" />
+            </span>
+            <span className={`flex items-center gap-2 text-[.68rem] font-medium tracking-[.08em] text-ink/50 transition-opacity duration-700 dark:text-paper/45 ${ready && !turned ? "opacity-100" : "opacity-0"}`}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" /><path d="M3 21v-5h5" />
+              </svg>
+              {copy.scene.rotate}
+            </span>
           </div>
         </div>
         {/* Soft burgundy light behind the type. */}
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(40%_45%_at_18%_60%,rgba(212,183,135,.22),transparent_70%)] dark:bg-[radial-gradient(40%_45%_at_18%_60%,rgba(101,28,36,.32),transparent_70%)]" aria-hidden="true" />
 
-        <div className="mx-auto flex h-full max-w-[1500px] flex-col px-[4.5vw] split:pb-9 split:pt-[118px] stack:-mt-[22vw] stack:max-w-[680px] stack:pb-12 max-[800px]:px-5 max-[480px]:px-4">
+        <div className="pointer-events-none mx-auto flex h-full max-w-[1500px] flex-col px-[4.5vw] [&_a]:pointer-events-auto split:pb-9 split:pt-[118px] stack:mt-2 stack:max-w-[680px] stack:pb-12 max-[800px]:px-5 max-[480px]:px-4">
           <div data-hero-copy className="flex flex-1 flex-col justify-center">
             <p data-hero-fade style={delay(0)} className="m-0 mb-7 text-[.68rem] font-semibold uppercase tracking-[.32em] text-ink/60 dark:text-paper/60 stack:mb-5">
               {copy.eyebrow}
@@ -117,7 +230,7 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* Bottom bar: figures on the left, the photo's caption on the right. */}
+          {/* Bottom bar: key figures. */}
           <div data-hero-fade style={delay(5)} className="mt-10 flex items-end justify-between gap-8">
             <dl className="m-0 flex gap-0">
               {figures.map(([value, label], index) => (
@@ -127,15 +240,11 @@ export default function Hero() {
                 </div>
               ))}
             </dl>
-            <p className="m-0 flex items-center gap-2.5 whitespace-nowrap text-[.68rem] font-semibold uppercase tracking-[.2em] text-ink/60 dark:text-paper/60 stack:hidden">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#4fd18b]" aria-hidden="true" />
-              {copy.image.caption}
-            </p>
           </div>
         </div>
 
-        {/* Side note on the right edge, like the small spec text of a product page. */}
-        <p data-hero-fade style={delay(3)} className="absolute right-[3vw] top-[44%] m-0 max-w-[170px] rounded-xl bg-paper/75 px-3.5 py-3 text-right backdrop-blur-md dark:max-w-[150px] dark:bg-transparent dark:p-0 dark:backdrop-blur-none text-[.68rem] font-semibold uppercase leading-[1.9] tracking-[.2em] text-ink/75 dark:text-paper/75 stack:hidden">
+        {/* Side note in the bottom-right corner, like the small spec text of a product page. */}
+        <p data-hero-fade style={delay(3)} className="pointer-events-none absolute bottom-10 right-[4.5vw] m-0 max-w-[170px] text-right text-[.68rem] font-semibold uppercase leading-[1.9] tracking-[.2em] text-ink/75 dark:text-paper/75 stack:hidden">
           {copy.side}
         </p>
       </section>

@@ -46,7 +46,7 @@ export default function Expertises() {
             <Link
               href={localize("/projets")}
               aria-label={`${copy.projectsLink} ${title}`}
-              className="group flex w-full flex-col bg-white shadow-[0_14px_40px_rgba(0,0,0,.08)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(0,0,0,.16)] dark:bg-[#1a1a1a] dark:ring-1 dark:ring-white/[.06]"
+              className="group flex w-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_14px_40px_rgba(0,0,0,.08)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(0,0,0,.16)] dark:bg-[#1a1a1a] dark:ring-1 dark:ring-white/[.06]"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
@@ -73,6 +73,22 @@ export default function Expertises() {
             </div>
           );
         })}
+      </div>
+
+      {/* Who it's for: makes clear the range goes well beyond villas. */}
+      <div className="mt-14 border-t border-line pt-10 dark:border-white/10 max-[800px]:mt-10 max-[800px]:pt-8" data-reveal="up">
+        <p className="mb-6 text-[.72rem] font-bold uppercase tracking-[.22em] text-accent dark:text-accent-soft">{copy.audienceTitle}</p>
+        <ul className="m-0 grid list-none grid-cols-3 gap-8 p-0 max-[900px]:grid-cols-1 max-[900px]:gap-5">
+          {copy.audiences.map((item, index) => (
+            <li key={item.title} className="flex gap-4">
+              <span className="font-display text-[1.6rem] italic leading-none text-accent/70 dark:text-accent-soft/70">{String.fromCharCode(65 + index)}</span>
+              <div>
+                <h3 className="mb-1.5 font-display text-[1.3rem] font-normal leading-tight">{item.title}</h3>
+                <p className="m-0 text-[.92rem] leading-[1.65] text-muted dark:text-paper/65">{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
       </div>
     </section>

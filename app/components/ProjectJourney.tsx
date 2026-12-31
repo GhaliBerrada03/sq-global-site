@@ -235,7 +235,7 @@ export default function ProjectJourney() {
                 )}
                 <button
                   type="button"
-                  className="mt-8 inline-flex min-h-11 w-fit items-center gap-2 border-2 border-accent px-5 text-[.72rem] font-bold uppercase tracking-[.14em] text-accent transition-colors hover:bg-accent hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-accent-soft dark:text-accent-soft dark:hover:bg-accent dark:hover:text-paper"
+                  className="mt-8 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border-2 border-accent px-5 text-[.72rem] font-bold uppercase tracking-[.14em] text-accent transition-colors hover:bg-accent hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-accent-soft dark:text-accent-soft dark:hover:bg-accent dark:hover:text-paper"
                   onClick={() => setZoom(activeIndex)}
                   aria-label={`${copy.openPhoto}: ${activeTitle}`}
                 >
@@ -247,7 +247,7 @@ export default function ProjectJourney() {
               <div className="flex items-center gap-2.5 border-t border-line px-6 py-4 dark:border-white/12 sm:px-9 lg:px-10">
                 <button
                   type="button"
-                  className="grid h-11 w-11 shrink-0 place-items-center border border-ink/25 text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-white/30 dark:text-paper"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/25 text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-white/30 dark:text-paper"
                   aria-label={copy.previousStep}
                   onClick={() => moveTo(activeIndex - 1)}
                 >
@@ -257,7 +257,7 @@ export default function ProjectJourney() {
                 </button>
                 <button
                   type="button"
-                  className="grid h-11 w-11 shrink-0 place-items-center border border-ink/25 text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-white/30 dark:text-paper"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/25 text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-white/30 dark:text-paper"
                   aria-label={copy.nextStep}
                   onClick={() => moveTo(activeIndex + 1)}
                 >
@@ -267,7 +267,7 @@ export default function ProjectJourney() {
                 </button>
                 <button
                   type="button"
-                  className="ml-auto inline-flex min-h-11 items-center gap-2.5 border border-ink/25 px-4 text-[.72rem] font-bold uppercase tracking-[.12em] text-ink/80 transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-white/30 dark:text-paper/85 dark:hover:border-accent-soft dark:hover:text-accent-soft"
+                  className="ml-auto inline-flex min-h-11 items-center gap-2.5 rounded-full border border-ink/25 px-4 text-[.72rem] font-bold uppercase tracking-[.12em] text-ink/80 transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:border-white/30 dark:text-paper/85 dark:hover:border-accent-soft dark:hover:text-accent-soft"
                   aria-label={isPaused ? copy.resumeAuto : copy.pauseAuto}
                   aria-pressed={isPaused}
                   onClick={() => setIsPaused((paused) => !paused)}

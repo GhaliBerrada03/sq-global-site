@@ -171,7 +171,7 @@ export default function Hero() {
             ))}
           </div>
           {/* Live caption: what is being built right now, with the build's progress. */}
-          <div className="pointer-events-none absolute bottom-[7%] left-[42%] flex w-[260px] -translate-x-1/2 flex-col items-center gap-2.5 split:bottom-[3.5%] stack:bottom-[0%]" aria-hidden="true">
+          <div className="pointer-events-none absolute bottom-[7%] left-[42%] flex min-w-[240px] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl bg-paper/75 px-4 py-2.5 backdrop-blur-md dark:bg-[#050505]/70 split:bottom-[3.5%] stack:bottom-[0%]" aria-hidden="true">
             <p className="m-0 flex items-center gap-2.5 whitespace-nowrap text-[.68rem] font-semibold uppercase tracking-[.2em] text-ink/70 dark:text-paper/70">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4fd18b]" />
               {caption}
@@ -179,7 +179,7 @@ export default function Hero() {
             <span className="block h-[2px] w-full overflow-hidden rounded-full bg-ink/12 dark:bg-paper/15">
               <span ref={barRef} className="block h-full w-full origin-left scale-x-0 bg-accent dark:bg-accent-soft" />
             </span>
-            <span className={`flex items-center gap-2 text-[.68rem] font-medium tracking-[.08em] text-ink/50 transition-opacity duration-700 dark:text-paper/45 ${ready && !turned ? "opacity-100" : "opacity-0"}`}>
+            <span className={`flex items-center gap-2 whitespace-nowrap text-[.68rem] font-medium tracking-[.08em] text-ink/50 transition-opacity duration-700 dark:text-paper/45 ${ready && !turned ? "opacity-100" : "opacity-0"}`}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" /><path d="M3 21v-5h5" />
               </svg>
@@ -244,7 +244,7 @@ export default function Hero() {
         </div>
 
         {/* Side note in the bottom-right corner, like the small spec text of a product page. */}
-        <p data-hero-fade style={delay(3)} className="pointer-events-none absolute bottom-10 right-[4.5vw] m-0 max-w-[170px] text-right text-[.68rem] font-semibold uppercase leading-[1.9] tracking-[.2em] text-ink/75 dark:text-paper/75 stack:hidden">
+        <p data-hero-fade style={delay(3)} className="pointer-events-none absolute bottom-10 right-[4.5vw] m-0 hidden max-w-[170px] text-right text-[.68rem] font-semibold uppercase leading-[1.9] tracking-[.2em] text-ink/75 dark:text-paper/75 stack:hidden">
           {copy.side}
         </p>
       </section>

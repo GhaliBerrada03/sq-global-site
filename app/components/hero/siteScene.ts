@@ -76,9 +76,9 @@ const GARDEN_START = POOL_START + 1.1;
 const FURNISH_START = GARDEN_START + 1;
 const BUILD_END = FURNISH_START + 1.3;
 
-const BUILD_SECONDS = 24;
-const HOLD_SECONDS = 5;
-const REWIND_SECONDS = 1.6;
+const BUILD_SECONDS = 16;
+const HOLD_SECONDS = 4.5;
+const REWIND_SECONDS = 1.3;
 const CYCLE = BUILD_SECONDS + HOLD_SECONDS + REWIND_SECONDS;
 
 const PALETTE = {
@@ -559,7 +559,7 @@ export function createSiteScene(
   // ---- Tower crane: works the structure, then comes down before the finishing works ----
   const craneX = 6.2;
   const craneZ = -3.9;
-  const mastH = 8.6;
+  const mastH = 6.9;
   const craneRig = group(craneX, 0, craneZ, box(1.3, 0.45, 1.3, m.concrete, 0, 0, 0));
   world.add(craneRig);
   const mast = group(0, 0.45, 0);
@@ -583,14 +583,14 @@ export function createSiteScene(
   slew.add(box(9, 0.3, 0.4, m.crane, 4.5, 0.7, 0));
   slew.add(box(3.6, 0.28, 0.4, m.crane, -1.8, 0.7, 0));
   slew.add(box(1.0, 0.85, 0.65, m.concrete, -3.0, 0.1, 0));
-  slew.add(box(0.12, 2.0, 0.12, m.crane, 0, 1.0, 0, false));
-  slew.add(lines([0, 3.0, 0, 8.8, 1.0, 0, 0, 3.0, 0, -3.4, 1.0, 0], latticeMat));
+  slew.add(box(0.12, 1.3, 0.12, m.crane, 0, 1.0, 0, false));
+  slew.add(lines([0, 2.3, 0, 8.8, 1.0, 0, 0, 2.3, 0, -3.4, 1.0, 0], latticeMat));
   // Warning lights at the jib tip and the mast head.
   const beaconGeometry = new THREE.SphereGeometry(0.11, 10, 8);
   disposables.push(beaconGeometry);
   const beacons = [new THREE.Mesh(beaconGeometry, beaconMat), new THREE.Mesh(beaconGeometry, beaconMat)];
   beacons[0].position.set(8.9, 1.12, 0);
-  beacons[1].position.set(0, 3.15, 0);
+  beacons[1].position.set(0, 2.42, 0);
   beacons.forEach((beacon) => slew.add(beacon));
 
   const trolley = new THREE.Group();
@@ -838,7 +838,7 @@ export function createSiteScene(
   function placeCamera(t: number) {
     const aspect = width / height;
     // Wide hero canvas: room for crane and plinth. Square phone canvas: closer, so the house reads.
-    const base = aspect < 1.2 ? 33.5 : Math.max(33, 8.6 / (Math.tan((15 * Math.PI) / 180) * aspect));
+    const base = aspect < 1.2 ? 29.5 : Math.max(29.5, 7.7 / (Math.tan((15 * Math.PI) / 180) * aspect));
     const radius = base / zoom;
     const angle = 0.62 + yaw + (options.still ? 0 : Math.sin(t * 0.07) * 0.3) + pointer.x * 0.14;
     // On the phone canvas (which starts under the floating navbar) aim higher so the crane clears it.
